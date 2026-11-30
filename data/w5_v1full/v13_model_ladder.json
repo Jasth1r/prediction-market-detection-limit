@@ -1,0 +1,191 @@
+{
+ "tree": "data/w5_v1full",
+ "B": 9999,
+ "ticks": 248100,
+ "market_brier": 0.18670757356197223,
+ "base_rate_brier": 0.24969102834098603,
+ "gate_max_abs_dp": 0.0,
+ "gbm_settings": "HistGradientBoostingClassifier(max_iter=300, learning_rate=0.08, max_leaf_nodes=31), untuned",
+ "train": {
+  "games": 5127,
+  "rows": 715372
+ },
+ "test": {
+  "games": 1328,
+  "rows": 185317
+ },
+ "stern_coefficients_original_scale": {
+  "lead_over_sqrt_t": 4.629896044340436,
+  "elo_diff": 0.004016613658640993
+ },
+ "rungs": [
+  {
+   "key": "elo",
+   "label": "Pre-game Elo only",
+   "features": "Elo differential",
+   "brier_test": 0.2177956724139604,
+   "brier_playoff": 0.24906553369274997,
+   "advantage": 0.06235796013077777,
+   "tick_ci95": [
+    0.06159783555196723,
+    0.06312084210739725
+   ],
+   "ci95": [
+    0.02178965077156911,
+    0.0999745255822225
+   ],
+   "p_rad": 0.0164,
+   "p_webb": 0.015,
+   "MDE80": 0.0608481889873651,
+   "effect_over_mde": 1.02481209660531,
+   "share_of_v1_gap_removed": -11.484634229265703
+  },
+  {
+   "key": "premkt",
+   "label": "Pre-game market price, frozen",
+   "features": "last price before tip-off",
+   "brier_test": null,
+   "brier_playoff": 0.26073735927917147,
+   "advantage": 0.07402978571719922,
+   "tick_ci95": [
+    0.07325927461244137,
+    0.07478775777895337
+   ],
+   "ci95": [
+    0.03513050105020334,
+    0.11031706473527893
+   ],
+   "p_rad": 0.0056,
+   "p_webb": 0.0046,
+   "MDE80": 0.05903200942527285,
+   "effect_over_mde": 1.254061761372221,
+   "share_of_v1_gap_removed": -13.82144051556266
+  },
+  {
+   "key": "nogame",
+   "label": "Score and clock, no Elo",
+   "features": "lead, seconds remaining",
+   "brier_test": 0.1622120864901439,
+   "brier_playoff": 0.18914559833089992,
+   "advantage": 0.0024380247689277153,
+   "tick_ci95": [
+    0.0019333009187481353,
+    0.0029424426266393506
+   ],
+   "ci95": [
+    -0.018403840374834796,
+    0.025832614296655596
+   ],
+   "p_rad": 0.8305,
+   "p_webb": 0.8322,
+   "MDE80": 0.03355474842158594,
+   "effect_over_mde": 0.07265811497961706,
+   "share_of_v1_gap_removed": 0.511885131936356
+  },
+  {
+   "key": "v1",
+   "label": "v1 (locked)",
+   "features": "lead, seconds remaining, Elo",
+   "brier_test": 0.15391129030226017,
+   "brier_playoff": 0.19170235025992322,
+   "advantage": 0.004994776697951,
+   "tick_ci95": [
+    0.004604284072153592,
+    0.005376851304097156
+   ],
+   "ci95": [
+    -0.010663941603424678,
+    0.02141302396329413
+   ],
+   "p_rad": 0.5766,
+   "p_webb": 0.5792,
+   "MDE80": 0.024870225385332845,
+   "effect_over_mde": 0.20083359199859355,
+   "share_of_v1_gap_removed": -2.220446049250313e-16
+  },
+  {
+   "key": "v2",
+   "label": "v2 (v1 + lead \u00d7 seconds)",
+   "features": "v1 + one interaction",
+   "brier_test": 0.14947045943763287,
+   "brier_playoff": 0.18952716582354232,
+   "advantage": 0.0028195922615701064,
+   "tick_ci95": [
+    0.0024591391752981917,
+    0.003173972075759688
+   ],
+   "ci95": [
+    -0.012588164097056475,
+    0.01763452902697047
+   ],
+   "p_rad": 0.7227,
+   "p_webb": 0.7359,
+   "MDE80": 0.023523486258142032,
+   "effect_over_mde": 0.11986285666284602,
+   "share_of_v1_gap_removed": 0.43549182834804523
+  },
+  {
+   "key": "stern",
+   "label": "Closed-form shape: lead/\u221at, Elo",
+   "features": "lead/\u221a(seconds remaining), Elo",
+   "brier_test": 0.14787809628651064,
+   "brier_playoff": 0.1866060239341796,
+   "advantage": -0.00010154962779264678,
+   "tick_ci95": [
+    -0.00044132231417861467,
+    0.00022926618394540003
+   ],
+   "ci95": [
+    -0.014888899259214564,
+    0.014285709057151905
+   ],
+   "p_rad": 0.9904,
+   "p_webb": 0.99,
+   "MDE80": 0.022580940264980958,
+   "effect_over_mde": -0.004497139029685681,
+   "share_of_v1_gap_removed": 1.0203311647213988
+  },
+  {
+   "key": "stern2",
+   "label": "Closed form: lead/\u221at, Elo\u00b7\u221at",
+   "features": "lead/\u221at, Elo \u00d7 \u221a(t/2880)",
+   "brier_test": 0.14763270936233022,
+   "brier_playoff": 0.18533881879340813,
+   "advantage": -0.0013687547685640915,
+   "tick_ci95": [
+    -0.001701668569908257,
+    -0.001039193336475593
+   ],
+   "ci95": [
+    -0.01593048687116272,
+    0.012908429606950985
+   ],
+   "p_rad": 0.8488,
+   "p_webb": 0.859,
+   "MDE80": 0.022375944570685483,
+   "effect_over_mde": -0.06117081512426002,
+   "share_of_v1_gap_removed": 1.274037229557348
+  },
+  {
+   "key": "gbm",
+   "label": "Gradient-boosted trees",
+   "features": "lead, seconds remaining, Elo (no form imposed)",
+   "brier_test": 0.15622427419946158,
+   "brier_playoff": 0.18997574016488575,
+   "advantage": 0.0032681666029135284,
+   "tick_ci95": [
+    0.002815227180175221,
+    0.003713677754620669
+   ],
+   "ci95": [
+    -0.01971233757745774,
+    0.02814104286420576
+   ],
+   "p_rad": 0.7942,
+   "p_webb": 0.8083,
+   "MDE80": 0.03720271831427722,
+   "effect_over_mde": 0.08784752165970922,
+   "share_of_v1_gap_removed": 0.3456831404987085
+  }
+ ]
+}

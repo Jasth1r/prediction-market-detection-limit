@@ -1,0 +1,43 @@
+{
+ "tree": "w5_v15",
+ "clock": "hold",
+ "lag_s": 0,
+ "ticks": 248100,
+ "pbp": {
+  "events": 41682,
+  "events_without_clock": 1464,
+  "games_with_such_events": 25,
+  "all_under_60s_of_a_period": true
+ },
+ "h1_v1_before": 0.004994776697950998,
+ "h1_v1_after": 0.00488815406712065,
+ "model_p_abs_change": {
+  "mean": 0.0009564183792976346,
+  "p99": 0.017753308472906848,
+  "max": 0.03306750871084574
+ },
+ "old_clock": {
+  "share_last_event_without_clock": 0.04405481660620717,
+  "share_below_next_event_by_more_than": {
+   "5": 0.4886739218057235,
+   "30": 0.26374445787988715,
+   "60": 0.19459089076985087,
+   "120": 0.11180975413139863,
+   "300": 0.033821039903264814
+  },
+  "max_below_next_event_s": 1045.0,
+  "share_clipped_to_zero": 0.01649334945586457,
+  "halftime": {
+   "share_of_ticks": 0.060882708585247886,
+   "old_clock_median": 1188.0,
+   "old_clock_min": 395.0,
+   "true_clock": 1440
+  },
+  "share_changed_by_more_than_60s": 0.2496130592503023,
+  "gap_to_next_event_s": {
+   "median": 7.0,
+   "p90": 20.0,
+   "p99": 26.0
+  }
+ }
+}

@@ -1,0 +1,175 @@
+{
+ "first_playoff_date": "2026-04-18",
+ "scans": {
+  "apr18_20": {
+   "from_block": 85675178,
+   "to_block": 85804777,
+   "first_ts": 1776470400,
+   "last_ts": 1776729598,
+   "v1_fills_platform": 23579698,
+   "nba_fills": 239867,
+   "markets": 32,
+   "rpc": "https://gateway.tenderly.co/public/polygon",
+   "transient_retries": 418
+  },
+  "apr21_28": {
+   "from_block": 85804778,
+   "to_block": 86150378,
+   "first_ts": 1776729600,
+   "last_ts": 1777374030,
+   "v1_fills_platform": 55673797,
+   "nba_fills": 715540,
+   "markets": 48,
+   "rpc": "https://polygon.drpc.org",
+   "transient_retries": 0
+  }
+ },
+ "v1": {
+  "fills_platform": 79253495,
+  "nba_fills": 955407,
+  "markets": 58,
+  "markets_in_both_scans": 22,
+  "out_of_scope_markets": [
+   "nba-cha-orl-2026-04-17",
+   "nba-gsw-phx-2026-04-17"
+  ],
+  "out_of_scope_fills": 40139,
+  "nba_fills_in_scope": 915268,
+  "markets_in_scope": 56
+ },
+ "merged": {
+  "trades_all": 2944657,
+  "markets_all": 106,
+  "trades_in_scope": 2904518,
+  "markets_in_scope": 104,
+  "played": 85,
+  "unplayed": 19
+ },
+ "openers": {
+  "games": 8,
+  "dates": [
+   "2026-04-18",
+   "2026-04-19"
+  ],
+  "v1_fills": {
+   "nba-atl-nyk-2026-04-18": 19940,
+   "nba-hou-lal-2026-04-18": 30756,
+   "nba-min-den-2026-04-18": 20871,
+   "nba-orl-det-2026-04-19": 35582,
+   "nba-phi-bos-2026-04-19": 12184,
+   "nba-phx-okc-2026-04-19": 8940,
+   "nba-por-sas-2026-04-19": 17191,
+   "nba-tor-cle-2026-04-18": 15508
+  },
+  "inplay_ticks": {
+   "nba-atl-nyk-2026-04-18": 2621,
+   "nba-hou-lal-2026-04-18": 3250,
+   "nba-min-den-2026-04-18": 2781,
+   "nba-tor-cle-2026-04-18": 2125,
+   "nba-orl-det-2026-04-19": 3281,
+   "nba-phi-bos-2026-04-19": 1095,
+   "nba-phx-okc-2026-04-19": 844,
+   "nba-por-sas-2026-04-19": 2003
+  }
+ },
+ "apr20": {
+  "games": 3,
+  "first_pbp_event_utc": "2026-04-20T23:13:05Z",
+  "split_game": {
+   "nba-atl-nyk-2026-04-20": {
+    "fills_before_apr21": 8026,
+    "fills_from_apr21": 19570
+   },
+   "nba-min-den-2026-04-20": {
+    "fills_before_apr21": 6046,
+    "fills_from_apr21": 32385
+   },
+   "nba-tor-cle-2026-04-20": {
+    "fills_before_apr21": 10543,
+    "fills_from_apr21": 6554
+   }
+  }
+ },
+ "schedule": {
+  "espn_events_in_window": 85,
+  "season_slugs": [
+   "post-season"
+  ],
+  "espn_post_season_completed": 85,
+  "in_sample": 85,
+  "on_schedule_not_in_sample": [],
+  "in_sample_not_on_schedule": [],
+  "series_results": {
+   "atl-nyk": {
+    "ny": 4,
+    "atl": 2
+   },
+   "bos-phi": {
+    "phi": 4,
+    "bos": 3
+   },
+   "cle-det": {
+    "cle": 4,
+    "det": 3
+   },
+   "cle-nyk": {
+    "ny": 4
+   },
+   "cle-tor": {
+    "cle": 4,
+    "tor": 3
+   },
+   "den-min": {
+    "min": 4,
+    "den": 2
+   },
+   "det-orl": {
+    "det": 4,
+    "orl": 3
+   },
+   "hou-lal": {
+    "lal": 4,
+    "hou": 2
+   },
+   "lal-okc": {
+    "okc": 4
+   },
+   "min-sas": {
+    "sa": 4,
+    "min": 2
+   },
+   "nyk-phi": {
+    "ny": 4
+   },
+   "nyk-sas": {
+    "ny": 4,
+    "sa": 1
+   },
+   "okc-phx": {
+    "okc": 4
+   },
+   "okc-sas": {
+    "sa": 4,
+    "okc": 3
+   },
+   "por-sas": {
+    "sa": 4,
+    "por": 1
+   }
+  },
+  "every_series_ends_at_four_wins": true
+ },
+ "tiebreak": {
+  "ticks_77_build": 229419,
+  "common_ticks": 229419,
+  "market_p_identical": true,
+  "model_p_changed": 973,
+  "h1_before": 0.005968865865569991,
+  "h1_after": 0.005986871942445628
+ },
+ "apr18_20_longest_gap": {
+  "last_fill_before_utc": "2026-04-20 15:01:30",
+  "first_fill_after_utc": "2026-04-20 16:25:48",
+  "seconds": 5058
+ }
+}

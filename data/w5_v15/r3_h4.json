@@ -1,0 +1,4476 @@
+{
+ "tree": "data/w5_v15",
+ "fee_per_share": 0.005,
+ "definitions": {
+  "net": "average profit per share after a fee of 0.005 per share (0.5% of the $1 payout), entry and exit at last-fill prices",
+  "ci": "series-level 95% interval, inversion of the wild cluster bootstrap-t (Rademacher, B = 9999), 15 series",
+  "net_upper_bound": "upper end of that interval: the largest net edge per share the data cannot exclude",
+  "MDE80": "3.013 x CR1 SE: the true edge a 5% test would detect with 80% power in a sample like this one",
+  "gross_over_gap": "gross profit per share divided by the mean |price - reference| at the trigger: the share of the gap the rule captured",
+  "net_per_dollar_staked": "total net profit divided by total price paid for the side backed (return on capital staked)",
+  "pooled_all8": "trades of all 8 specifications stacked (trade-weighted), series clusters; exploratory summary, not a pre-specified test",
+  "decomposition": "bounce = gross at the triggering fill minus gross at the next fill (same triggers, paired); timing = as specified minus events 5 s late; both = as specified minus both controls (different trade sets, V.two_group); shares are of the as-specified gross point estimate"
+ },
+ "validation": {
+  "cells_checked": 64,
+  "max_abs_diff": {
+   "n": 0,
+   "gross": 6.938893903907228e-18,
+   "net_ci": 0.0
+  },
+  "reproduces_v16_extra_h4": true
+ },
+ "cells": {
+  "v1": {
+   "as_specified": {
+    "event_1min": {
+     "n_trades": 9968,
+     "hit_rate": 0.5329052969502408,
+     "net": {
+      "effect": 0.0004575546101435238,
+      "n": 9968,
+      "G": 15,
+      "SE": 0.001517897795915154,
+      "p_rad": 0.7503,
+      "ci_wcb": [
+       -0.0029654833842903436,
+       0.003537815289080949
+      ],
+      "MDE80": 0.004573185425958217,
+      "effect_over_mde": 0.10005161993790196
+     },
+     "net_upper_bound": 0.003537815289080949,
+     "net_lower_bound": -0.0029654833842903436,
+     "net_ci_position": "straddles_zero",
+     "gross": {
+      "effect": 0.005457554610143525,
+      "n": 9968,
+      "G": 15,
+      "SE": 0.001517897795915154,
+      "p_rad": 0.0066,
+      "ci_wcb": [
+       0.0020345028717821284,
+       0.008537815289080949
+      ],
+      "MDE80": 0.004573185425958217,
+      "effect_over_mde": 1.193381440246326
+     },
+     "gross_ci_position": "above_zero",
+     "fee_over_gross": 0.9161612401838171,
+     "mean_gap_at_trigger": 0.2555441127027829,
+     "gross_over_gap": 0.021356604745933136,
+     "mean_abs_price_move": 0.03186582656392328,
+     "median_abs_price_move": 0.019999999999999976,
+     "share_moves_below_fee": 0.1787720706260032,
+     "mean_price_paid": 0.29830702327352954,
+     "fee_over_mean_price_paid": 0.01676125471378963,
+     "net_per_dollar_staked": 0.0015338378732168633
+    },
+    "event_5min": {
+     "n_trades": 9968,
+     "hit_rate": 0.45214686998394865,
+     "net": {
+      "effect": -0.002842685389112848,
+      "n": 9968,
+      "G": 15,
+      "SE": 0.005059953984025685,
+      "p_rad": 0.5911,
+      "ci_wcb": [
+       -0.014338814774805064,
+       0.008815695263140693
+      ],
+      "MDE80": 0.015244839196708961,
+      "effect_over_mde": -0.18646870278084166
+     },
+     "net_upper_bound": 0.008815695263140693,
+     "net_lower_bound": -0.014338814774805064,
+     "net_ci_position": "straddles_zero",
+     "gross": {
+      "effect": 0.0021573146108871534,
+      "n": 9968,
+      "G": 15,
+      "SE": 0.005059953984025685,
+      "p_rad": 0.6933,
+      "ci_wcb": [
+       -0.009338814758833228,
+       0.013815695263140698
+      ],
+      "MDE80": 0.015244839196708961,
+      "effect_over_mde": 0.14151114242994914
+     },
+     "gross_ci_position": "straddles_zero",
+     "fee_over_gross": 2.3176962575448594,
+     "mean_gap_at_trigger": 0.2555441127027829,
+     "gross_over_gap": 0.00844204387285679,
+     "mean_abs_price_move": 0.06104336561013927,
+     "median_abs_price_move": 0.039999999999999925,
+     "share_moves_below_fee": 0.09149277688603531,
+     "mean_price_paid": 0.29830702327352954,
+     "fee_over_mean_price_paid": 0.01676125471378963,
+     "net_per_dollar_staked": -0.009529394775617732
+    },
+    "event_10min": {
+     "n_trades": 9968,
+     "hit_rate": 0.3905497592295345,
+     "net": {
+      "effect": -0.00858739585050822,
+      "n": 9968,
+      "G": 15,
+      "SE": 0.008900826571050586,
+      "p_rad": 0.3463,
+      "ci_wcb": [
+       -0.03169445681299249,
+       0.009461706170269174
+      ],
+      "MDE80": 0.026816779405868175,
+      "effect_over_mde": -0.32022472648706973
+     },
+     "net_upper_bound": 0.009461706170269174,
+     "net_lower_bound": -0.03169445681299249,
+     "net_ci_position": "straddles_zero",
+     "gross": {
+      "effect": -0.003587395850508216,
+      "n": 9968,
+      "G": 15,
+      "SE": 0.008900826571050588,
+      "p_rad": 0.6846,
+      "ci_wcb": [
+       -0.026693548581119036,
+       0.014461706170269184
+      ],
+      "MDE80": 0.02681677940586818,
+      "effect_over_mde": -0.13377429840524416
+     },
+     "gross_ci_position": "straddles_zero",
+     "fee_over_gross": null,
+     "mean_gap_at_trigger": 0.2555441127027829,
+     "gross_over_gap": -0.014038264519443767,
+     "mean_abs_price_move": 0.08275851062853737,
+     "median_abs_price_move": 0.05999993703888214,
+     "share_moves_below_fee": 0.06671348314606741,
+     "mean_price_paid": 0.29830702327352954,
+     "fee_over_mean_price_paid": 0.01676125471378963,
+     "net_per_dollar_staked": -0.02878710583570168
+    },
+    "event_to_next_event": {
+     "n_trades": 9968,
+     "hit_rate": 0.5706260032102729,
+     "net": {
+      "effect": 0.0007547006312784981,
+      "n": 9968,
+      "G": 15,
+      "SE": 0.0014521041858340821,
+      "p_rad": 0.622,
+      "ci_wcb": [
+       -0.002400561234804482,
+       0.004022077700000031
+      ],
+      "MDE80": 0.004374959709079481,
+      "effect_over_mde": 0.17250459009079464
+     },
+     "net_upper_bound": 0.004022077700000031,
+     "net_lower_bound": -0.002400561234804482,
+     "net_ci_position": "straddles_zero",
+     "gross": {
+      "effect": 0.005754700631278499,
+      "n": 9968,
+      "G": 15,
+      "SE": 0.0014521041858340821,
+      "p_rad": 0.0067,
+      "ci_wcb": [
+       0.0025994387651955162,
+       0.009022076353523376
+      ],
+      "MDE80": 0.004374959709079481,
+      "effect_over_mde": 1.3153722580200227
+     },
+     "gross_ci_position": "above_zero",
+     "fee_over_gross": 0.8688549275393271,
+     "mean_gap_at_trigger": 0.2555441127027829,
+     "gross_over_gap": 0.022519402111883715,
+     "mean_abs_price_move": 0.022821252132735,
+     "median_abs_price_move": 0.01000000883319263,
+     "share_moves_below_fee": 0.2511035313001605,
+     "mean_price_paid": 0.29830702327352954,
+     "fee_over_mean_price_paid": 0.01676125471378963,
+     "net_per_dollar_staked": 0.002529945902703346
+    },
+    "diff_1min": {
+     "n_trades": 24808,
+     "hit_rate": 0.4796436633344083,
+     "net": {
+      "effect": -0.0032375467879502944,
+      "n": 24808,
+      "G": 15,
+      "SE": 0.0012663385778418925,
+      "p_rad": 0.0303,
+      "ci_wcb": [
+       -0.0063372284829961,
+       -0.0004412117862969102
+      ],
+      "MDE80": 0.0038152773817183338,
+      "effect_over_mde": -0.8485744191139676
+     },
+     "net_upper_bound": -0.0004412117862969102,
+     "net_lower_bound": -0.0063372284829961,
+     "net_ci_position": "below_zero",
+     "gross": {
+      "effect": 0.001762453212049707,
+      "n": 24808,
+      "G": 15,
+      "SE": 0.0012663385778418923,
+      "p_rad": 0.1974,
+      "ci_wcb": [
+       -0.0013372284829960988,
+       0.004558665263323991
+      ],
+      "MDE80": 0.003815277381718333,
+      "effect_over_mde": 0.46194628482187305
+     },
+     "gross_ci_position": "straddles_zero",
+     "fee_over_gross": 2.8369547434312166,
+     "mean_gap_at_trigger": 0.2622137509433685,
+     "gross_over_gap": 0.006721437017352884,
+     "mean_abs_price_move": 0.025969770120216767,
+     "median_abs_price_move": 0.01000000814454316,
+     "share_moves_below_fee": 0.26229442115446633,
+     "mean_price_paid": 0.2829279934253337,
+     "fee_over_mean_price_paid": 0.017672341076845507,
+     "net_per_dollar_staked": -0.011443006217780645
+    },
+    "diff_5min": {
+     "n_trades": 24808,
+     "hit_rate": 0.3896323766526927,
+     "net": {
+      "effect": -0.009814155879899023,
+      "n": 24808,
+      "G": 15,
+      "SE": 0.004662374995906934,
+      "p_rad": 0.0616,
+      "ci_wcb": [
+       -0.021878642526956885,
+       0.0004888167786848705
+      ],
+      "MDE80": 0.01404699673391279,
+      "effect_over_mde": -0.698665776450657
+     },
+     "net_upper_bound": 0.0004888167786848705,
+     "net_lower_bound": -0.021878642526956885,
+     "net_ci_position": "straddles_zero",
+     "gross": {
+      "effect": -0.004814155879899026,
+      "n": 24808,
+      "G": 15,
+      "SE": 0.004662374995906934,
+      "p_rad": 0.3251,
+      "ci_wcb": [
+       -0.01687872239941125,
+       0.0054888167786848645
+      ],
+      "MDE80": 0.01404699673391279,
+      "effect_over_mde": -0.34271780445968986
+     },
+     "gross_ci_position": "straddles_zero",
+     "fee_over_gross": null,
+     "mean_gap_at_trigger": 0.2622137509433685,
+     "gross_over_gap": -0.018359662155699685,
+     "mean_abs_price_move": 0.059670216985180574,
+     "median_abs_price_move": 0.039999882399981146,
+     "share_moves_below_fee": 0.11472105772331506,
+     "mean_price_paid": 0.2829279934253337,
+     "fee_over_mean_price_paid": 0.017672341076845507,
+     "net_per_dollar_staked": -0.03468782201818089
+    },
+    "diff_10min": {
+     "n_trades": 24808,
+     "hit_rate": 0.3591583360206385,
+     "net": {
+      "effect": -0.0123789256211054,
+      "n": 24808,
+      "G": 15,
+      "SE": 0.008595791223566742,
+      "p_rad": 0.1862,
+      "ci_wcb": [
+       -0.03460420303868502,
+       0.006256614212771505
+      ],
+      "MDE80": 0.025897756261313062,
+      "effect_over_mde": -0.47799220504663775
+     },
+     "net_upper_bound": 0.006256614212771505,
+     "net_lower_bound": -0.03460420303868502,
+     "net_ci_position": "straddles_zero",
+     "gross": {
+      "effect": -0.0073789256211053995,
+      "n": 24808,
+      "G": 15,
+      "SE": 0.008595791223566743,
+      "p_rad": 0.4153,
+      "ci_wcb": [
+       -0.029604203038685026,
+       0.011249643176122733
+      ],
+      "MDE80": 0.02589775626131307,
+      "effect_over_mde": -0.284925286447625
+     },
+     "gross_ci_position": "straddles_zero",
+     "fee_over_gross": null,
+     "mean_gap_at_trigger": 0.2622137509433685,
+     "gross_over_gap": -0.028140879700466432,
+     "mean_abs_price_move": 0.08064779197968701,
+     "median_abs_price_move": 0.050000123877658176,
+     "share_moves_below_fee": 0.09230893260238633,
+     "mean_price_paid": 0.2829279934253337,
+     "fee_over_mean_price_paid": 0.017672341076845507,
+     "net_per_dollar_staked": -0.043752919148215254
+    },
+    "diff_to_next_event": {
+     "n_trades": 24808,
+     "hit_rate": 0.4878668171557562,
+     "net": {
+      "effect": -0.0036023400022781693,
+      "n": 24808,
+      "G": 15,
+      "SE": 0.0012543705229564079,
+      "p_rad": 0.0229,
+      "ci_wcb": [
+       -0.006222351742127747,
+       -0.0008628081956595263
+      ],
+      "MDE80": 0.0037792195296503903,
+      "effect_over_mde": -0.9531968106153961
+     },
+     "net_upper_bound": -0.0008628081956595263,
+     "net_lower_bound": -0.006222351742127747,
+     "net_ci_position": "below_zero",
+     "gross": {
+      "effect": 0.001397659997721831,
+      "n": 24808,
+      "G": 15,
+      "SE": 0.0012543705229564079,
+      "p_rad": 0.2778,
+      "ci_wcb": [
+       -0.0012224334893429646,
+       0.0041371918043404746
+      ],
+      "MDE80": 0.0037792195296503903,
+      "effect_over_mde": 0.36982768181533143
+     },
+     "gross_ci_position": "straddles_zero",
+     "fee_over_gross": 3.5774079591244936,
+     "mean_gap_at_trigger": 0.2622137509433685,
+     "gross_over_gap": 0.005330231510336352,
+     "mean_abs_price_move": 0.02084452902412291,
+     "median_abs_price_move": 0.010000000000000009,
+     "share_moves_below_fee": 0.2799097065462754,
+     "mean_price_paid": 0.2829279934253337,
+     "fee_over_mean_price_paid": 0.017672341076845507,
+     "net_per_dollar_staked": -0.012732356239004847
+    }
+   },
+   "next_trade_entry": {
+    "event_1min": {
+     "n_trades": 9961,
+     "hit_rate": 0.5151089248067463,
+     "net": {
+      "effect": -0.001680664642360269,
+      "n": 9961,
+      "G": 15,
+      "SE": 0.0014923214886278517,
+      "p_rad": 0.2863,
+      "ci_wcb": [
+       -0.005288061812331342,
+       0.0012023575979130201
+      ],
+      "MDE80": 0.004496128066726991,
+      "effect_over_mde": -0.37380266251706845
+     },
+     "net_upper_bound": 0.0012023575979130201,
+     "net_lower_bound": -0.005288061812331342,
+     "net_ci_position": "straddles_zero",
+     "gross": {
+      "effect": 0.0033193353576397313,
+      "n": 9961,
+      "G": 15,
+      "SE": 0.001492321488627852,
+      "p_rad": 0.0639,
+      "ci_wcb": [
+       -0.0002880625508737747,
+       0.00620235759791302
+      ],
+      "MDE80": 0.004496128066726992,
+      "effect_over_mde": 0.7382653048083836
+     },
+     "gross_ci_position": "straddles_zero",
+     "fee_over_gross": 1.5063256529630478,
+     "mean_gap_at_trigger": 0.25548512347135266,
+     "gross_over_gap": 0.012992284296396326,
+     "mean_abs_price_move": 0.030931776188945957,
+     "median_abs_price_move": 0.019999999999999907,
+     "share_moves_below_fee": 0.1816082722618211,
+     "mean_price_paid": 0.3006056807345807,
+     "fee_over_mean_price_paid": 0.016633085535115825,
+     "net_per_dollar_staked": -0.005590927750444643
+    },
+    "event_5min": {
+     "n_trades": 9961,
+     "hit_rate": 0.4427266338721012,
+     "net": {
+      "effect": -0.005008399516706506,
+      "n": 9961,
+      "G": 15,
+      "SE": 0.005108829803626232,
+      "p_rad": 0.3539,
+      "ci_wcb": [
+       -0.016699028664908588,
+       0.006820701857249717
+      ],
+      "MDE80": 0.015392094292856082,
+      "effect_over_mde": -0.3253877881342664
+     },
+     "net_upper_bound": 0.006820701857249717,
+     "net_lower_bound": -0.016699028664908588,
+     "net_ci_position": "straddles_zero",
+     "gross": {
+      "effect": -8.399516706505001e-06,
+      "n": 9961,
+      "G": 15,
+      "SE": 0.005108829803626233,
+      "p_rad": 0.9972,
+      "ci_wcb": [
+       -0.011699028664908588,
+       0.011820129461870102
+      ],
+      "MDE80": 0.015392094292856083,
+      "effect_over_mde": -0.0005457033037020479
+     },
+     "gross_ci_position": "straddles_zero",
+     "fee_over_gross": null,
+     "mean_gap_at_trigger": 0.25548512347135266,
+     "gross_over_gap": -3.287673502229116e-05,
+     "mean_abs_price_move": 0.06041042031881396,
+     "median_abs_price_move": 0.039999999999999925,
+     "share_moves_below_fee": 0.09426764381086236,
+     "mean_price_paid": 0.3006056807345807,
+     "fee_over_mean_price_paid": 0.016633085535115825,
+     "net_per_dollar_staked": -0.01666102751108242
+    },
+    "event_10min": {
+     "n_trades": 9961,
+     "hit_rate": 0.38239132617207106,
+     "net": {
+      "effect": -0.01072303505797473,
+      "n": 9961,
+      "G": 15,
+      "SE": 0.008964632823625099,
+      "p_rad": 0.2446,
+      "ci_wcb": [
+       -0.0341038126028993,
+       0.007413799376754238
+      ],
+      "MDE80": 0.027009017529636477,
+      "effect_over_mde": -0.3970168498801761
+     },
+     "net_upper_bound": 0.007413799376754238,
+     "net_lower_bound": -0.0341038126028993,
+     "net_ci_position": "straddles_zero",
+     "gross": {
+      "effect": -0.005723035057974725,
+      "n": 9961,
+      "G": 15,
+      "SE": 0.0089646328236251,
+      "p_rad": 0.5284,
+      "ci_wcb": [
+       -0.02911191276818133,
+       0.012426307212879304
+      ],
+      "MDE80": 0.02700901752963648,
+      "effect_over_mde": -0.21189349267128832
+     },
+     "gross_ci_position": "straddles_zero",
+     "fee_over_gross": null,
+     "mean_gap_at_trigger": 0.25548512347135266,
+     "gross_over_gap": -0.022400658716304648,
+     "mean_abs_price_move": 0.08225143628927127,
+     "median_abs_price_move": 0.05999985906536531,
+     "share_moves_below_fee": 0.06615801626342736,
+     "mean_price_paid": 0.3006056807345807,
+     "fee_over_mean_price_paid": 0.016633085535115825,
+     "net_per_dollar_staked": -0.035671431863067864
+    },
+    "event_to_next_event": {
+     "n_trades": 9961,
+     "hit_rate": 0.5443228591506877,
+     "net": {
+      "effect": -0.0015420599498716994,
+      "n": 9961,
+      "G": 15,
+      "SE": 0.001363573002550105,
+      "p_rad": 0.2926,
+      "ci_wcb": [
+       -0.004728849659155547,
+       0.0014552245709969775
+      ],
+      "MDE80": 0.004108229288739803,
+      "effect_over_mde": -0.37535878391654365
+     },
+     "net_upper_bound": 0.0014552245709969775,
+     "net_lower_bound": -0.004728849659155547,
+     "net_ci_position": "straddles_zero",
+     "gross": {
+      "effect": 0.0034579400501283017,
+      "n": 9961,
+      "G": 15,
+      "SE": 0.001363573002550105,
+      "p_rad": 0.039,
+      "ci_wcb": [
+       0.00027153548697530524,
+       0.006455132981969884
+      ],
+      "MDE80": 0.004108229288739803,
+      "effect_over_mde": 0.8417105782304141
+     },
+     "gross_ci_position": "above_zero",
+     "fee_over_gross": 1.445947566330562,
+     "mean_gap_at_trigger": 0.25548512347135266,
+     "gross_over_gap": 0.013534800003789801,
+     "mean_abs_price_move": 0.02129603736164132,
+     "median_abs_price_move": 0.010000000108082885,
+     "share_moves_below_fee": 0.2639293243650236,
+     "mean_price_paid": 0.3006056807345807,
+     "fee_over_mean_price_paid": 0.016633085535115825,
+     "net_per_dollar_staked": -0.005129843009298479
+    },
+    "diff_1min": {
+     "n_trades": 24778,
+     "hit_rate": 0.4687222536120752,
+     "net": {
+      "effect": -0.004190327564889143,
+      "n": 24778,
+      "G": 15,
+      "SE": 0.0012832886337128327,
+      "p_rad": 0.0099,
+      "ci_wcb": [
+       -0.007378230234160046,
+       -0.0013420818080166136
+      ],
+      "MDE80": 0.0038663452129562245,
+      "effect_over_mde": -1.083795505597184
+     },
+     "net_upper_bound": -0.0013420818080166136,
+     "net_lower_bound": -0.007378230234160046,
+     "net_ci_position": "below_zero",
+     "gross": {
+      "effect": 0.0008096724351108578,
+      "n": 24778,
+      "G": 15,
+      "SE": 0.001283288633712833,
+      "p_rad": 0.5504,
+      "ci_wcb": [
+       -0.0023783254771758025,
+       0.0036571624558957077
+      ],
+      "MDE80": 0.003866345212956225,
+      "effect_over_mde": 0.20941545322896263
+     },
+     "gross_ci_position": "straddles_zero",
+     "fee_over_gross": 6.175336819161215,
+     "mean_gap_at_trigger": 0.26210317303517716,
+     "gross_over_gap": 0.0030891363341190485,
+     "mean_abs_price_move": 0.025827832855518564,
+     "median_abs_price_move": 0.010000008572093377,
+     "share_moves_below_fee": 0.26192590200984744,
+     "mean_price_paid": 0.2841647914676722,
+     "fee_over_mean_price_paid": 0.017595424029049078,
+     "net_per_dollar_staked": -0.014746118064967428
+    },
+    "diff_5min": {
+     "n_trades": 24778,
+     "hit_rate": 0.3855032690289773,
+     "net": {
+      "effect": -0.01073568281327758,
+      "n": 24778,
+      "G": 15,
+      "SE": 0.0047362350802540205,
+      "p_rad": 0.044,
+      "ci_wcb": [
+       -0.022963933583066108,
+       -0.00023268657448304817
+      ],
+      "MDE80": 0.014269525458972632,
+      "effect_over_mde": -0.7523503738189848
+     },
+     "net_upper_bound": -0.00023268657448304817,
+     "net_lower_bound": -0.022963933583066108,
+     "net_ci_position": "below_zero",
+     "gross": {
+      "effect": -0.005735682813277577,
+      "n": 24778,
+      "G": 15,
+      "SE": 0.00473623508025402,
+      "p_rad": 0.2556,
+      "ci_wcb": [
+       -0.017963933583066104,
+       0.004767313425516955
+      ],
+      "MDE80": 0.01426952545897263,
+      "effect_over_mde": -0.4019532975899348
+     },
+     "gross_ci_position": "straddles_zero",
+     "fee_over_gross": null,
+     "mean_gap_at_trigger": 0.26210317303517716,
+     "gross_over_gap": -0.02188330170466034,
+     "mean_abs_price_move": 0.05954765556167184,
+     "median_abs_price_move": 0.03999987413728162,
+     "share_moves_below_fee": 0.11518282347243522,
+     "mean_price_paid": 0.2841647914676722,
+     "fee_over_mean_price_paid": 0.017595424029049078,
+     "net_per_dollar_staked": -0.03777977826819869
+    },
+    "diff_10min": {
+     "n_trades": 24778,
+     "hit_rate": 0.3557591411736218,
+     "net": {
+      "effect": -0.01332827389298622,
+      "n": 24778,
+      "G": 15,
+      "SE": 0.00867666008524943,
+      "p_rad": 0.1588,
+      "ci_wcb": [
+       -0.035806603939885766,
+       0.00547384481283638
+      ],
+      "MDE80": 0.02614140132137992,
+      "effect_over_mde": -0.5098530767011943
+     },
+     "net_upper_bound": 0.00547384481283638,
+     "net_lower_bound": -0.035806603939885766,
+     "net_ci_position": "straddles_zero",
+     "gross": {
+      "effect": -0.008328273892986217,
+      "n": 24778,
+      "G": 15,
+      "SE": 0.008676660085249428,
+      "p_rad": 0.3652,
+      "ci_wcb": [
+       -0.03080660389128393,
+       0.010473844812836378
+      ],
+      "MDE80": 0.026141401321379917,
+      "effect_over_mde": -0.3185855949571794
+     },
+     "gross_ci_position": "straddles_zero",
+     "fee_over_gross": null,
+     "mean_gap_at_trigger": 0.26210317303517716,
+     "gross_over_gap": -0.03177479233289736,
+     "mean_abs_price_move": 0.08052972191492412,
+     "median_abs_price_move": 0.05000011930335019,
+     "share_moves_below_fee": 0.09209782871902494,
+     "mean_price_paid": 0.2841647914676722,
+     "fee_over_mean_price_paid": 0.017595424029049078,
+     "net_per_dollar_staked": -0.04690332614447943
+    },
+    "diff_to_next_event": {
+     "n_trades": 24778,
+     "hit_rate": 0.4742109936233756,
+     "net": {
+      "effect": -0.00462948718650769,
+      "n": 24778,
+      "G": 15,
+      "SE": 0.0012302015679392542,
+      "p_rad": 0.0102,
+      "ci_wcb": [
+       -0.007223495153971893,
+       -0.0019927724631886756
+      ],
+      "MDE80": 0.003706402299700828,
+      "effect_over_mde": -1.2490514553375307
+     },
+     "net_upper_bound": -0.0019927724631886756,
+     "net_lower_bound": -0.007223495153971893,
+     "net_ci_position": "below_zero",
+     "gross": {
+      "effect": 0.0003705128134923105,
+      "n": 24778,
+      "G": 15,
+      "SE": 0.0012302015679392544,
+      "p_rad": 0.772,
+      "ci_wcb": [
+       -0.0022236530008440483,
+       0.0030072786097272495
+      ],
+      "MDE80": 0.003706402299700829,
+      "effect_over_mde": 0.0999656225990949
+     },
+     "gross_ci_position": "straddles_zero",
+     "fee_over_gross": 13.49480994428218,
+     "mean_gap_at_trigger": 0.26210317303517716,
+     "gross_over_gap": 0.0014136143763608063,
+     "mean_abs_price_move": 0.02059474232640912,
+     "median_abs_price_move": 0.010000000000000009,
+     "share_moves_below_fee": 0.28049075793042216,
+     "mean_price_paid": 0.2841647914676722,
+     "fee_over_mean_price_paid": 0.017595424029049078,
+     "net_per_dollar_staked": -0.016291558016730445
+    }
+   },
+   "events_5s_late": {
+    "event_1min": {
+     "n_trades": 9802,
+     "hit_rate": 0.4911242603550296,
+     "net": {
+      "effect": -0.0037083301892772823,
+      "n": 9802,
+      "G": 15,
+      "SE": 0.0015860367954827663,
+      "p_rad": 0.0166,
+      "ci_wcb": [
+       -0.007773692347565543,
+       -0.0007105644087741457
+      ],
+      "MDE80": 0.0047784774295440745,
+      "effect_over_mde": -0.7760484890751284
+     },
+     "net_upper_bound": -0.0007105644087741457,
+     "net_lower_bound": -0.007773692347565543,
+     "net_ci_position": "below_zero",
+     "gross": {
+      "effect": 0.001291669810722719,
+      "n": 9802,
+      "G": 15,
+      "SE": 0.0015860367954827663,
+      "p_rad": 0.4345,
+      "ci_wcb": [
+       -0.002773639416592521,
+       0.004289380389250643
+      ],
+      "MDE80": 0.0047784774295440745,
+      "effect_over_mde": 0.2703099114242254
+     },
+     "gross_ci_position": "straddles_zero",
+     "fee_over_gross": 3.870958319605213,
+     "mean_gap_at_trigger": 0.2544057192392464,
+     "gross_over_gap": 0.005077204296291847,
+     "mean_abs_price_move": 0.030793556428515726,
+     "median_abs_price_move": 0.019999999999999907,
+     "share_moves_below_fee": 0.18322791267088348,
+     "mean_price_paid": 0.2950131751208123,
+     "fee_over_mean_price_paid": 0.01694839560284867,
+     "net_per_dollar_staked": -0.012570049414771613
+    },
+    "event_5min": {
+     "n_trades": 9802,
+     "hit_rate": 0.4265456029381759,
+     "net": {
+      "effect": -0.006910722371131993,
+      "n": 9802,
+      "G": 15,
+      "SE": 0.00533062883349522,
+      "p_rad": 0.2286,
+      "ci_wcb": [
+       -0.0192734596946773,
+       0.005557897678914461
+      ],
+      "MDE80": 0.016060339607934744,
+      "effect_over_mde": -0.43029739967128056
+     },
+     "net_upper_bound": 0.005557897678914461,
+     "net_lower_bound": -0.0192734596946773,
+     "net_ci_position": "straddles_zero",
+     "gross": {
+      "effect": -0.0019107223711319924,
+      "n": 9802,
+      "G": 15,
+      "SE": 0.0053306288334952195,
+      "p_rad": 0.733,
+      "ci_wcb": [
+       -0.01427324540879793,
+       0.010542149852430611
+      ],
+      "MDE80": 0.01606033960793474,
+      "effect_over_mde": -0.11897147991739755
+     },
+     "gross_ci_position": "straddles_zero",
+     "fee_over_gross": null,
+     "mean_gap_at_trigger": 0.2544057192392464,
+     "gross_over_gap": -0.007510532297959563,
+     "mean_abs_price_move": 0.060551331488033225,
+     "median_abs_price_move": 0.039999999999999925,
+     "share_moves_below_fee": 0.09273617629055295,
+     "mean_price_paid": 0.2950131751208123,
+     "fee_over_mean_price_paid": 0.01694839560284867,
+     "net_per_dollar_staked": -0.023425131329480285
+    },
+    "event_10min": {
+     "n_trades": 9802,
+     "hit_rate": 0.3682921852683126,
+     "net": {
+      "effect": -0.014156708280949918,
+      "n": 9802,
+      "G": 15,
+      "SE": 0.009308467419670011,
+      "p_rad": 0.1462,
+      "ci_wcb": [
+       -0.03851698996163202,
+       0.0049364372745888275
+      ],
+      "MDE80": 0.028044936659240852,
+      "effect_over_mde": -0.5047866020508647
+     },
+     "net_upper_bound": 0.0049364372745888275,
+     "net_lower_bound": -0.03851698996163202,
+     "net_ci_position": "straddles_zero",
+     "gross": {
+      "effect": -0.009156708280949914,
+      "n": 9802,
+      "G": 15,
+      "SE": 0.009308467419670011,
+      "p_rad": 0.3412,
+      "ci_wcb": [
+       -0.0335179224409316,
+       0.009938641075994053
+      ],
+      "MDE80": 0.028044936659240852,
+      "effect_over_mde": -0.326501300117316
+     },
+     "gross_ci_position": "straddles_zero",
+     "fee_over_gross": null,
+     "mean_gap_at_trigger": 0.2544057192392464,
+     "gross_over_gap": -0.03599254100234606,
+     "mean_abs_price_move": 0.08194709307355996,
+     "median_abs_price_move": 0.059999925766627715,
+     "share_moves_below_fee": 0.0683533972658641,
+     "mean_price_paid": 0.2950131751208123,
+     "fee_over_mean_price_paid": 0.01694839560284867,
+     "net_per_dollar_staked": -0.04798669847593258
+    },
+    "event_to_next_event": {
+     "n_trades": 9802,
+     "hit_rate": 0.5073454397061824,
+     "net": {
+      "effect": -0.004531216614051613,
+      "n": 9802,
+      "G": 15,
+      "SE": 0.0014683887986538138,
+      "p_rad": 0.0048,
+      "ci_wcb": [
+       -0.008255425885201943,
+       -0.00152924572535795
+      ],
+      "MDE80": 0.004424022665897117,
+      "effect_over_mde": -1.0242299726402417
+     },
+     "net_upper_bound": -0.00152924572535795,
+     "net_lower_bound": -0.008255425885201943,
+     "net_ci_position": "below_zero",
+     "gross": {
+      "effect": 0.00046878338594838833,
+      "n": 9802,
+      "G": 15,
+      "SE": 0.0014683887986538142,
+      "p_rad": 0.7613,
+      "ci_wcb": [
+       -0.003255486856942023,
+       0.003471030956402329
+      ],
+      "MDE80": 0.0044240226658971175,
+      "effect_over_mde": 0.1059631519436004
+     },
+     "gross_ci_position": "straddles_zero",
+     "fee_over_gross": 10.665907004968997,
+     "mean_gap_at_trigger": 0.2544057192392464,
+     "gross_over_gap": 0.0018426605634110705,
+     "mean_abs_price_move": 0.02131919568899964,
+     "median_abs_price_move": 0.010000000040945367,
+     "share_moves_below_fee": 0.26178330952866763,
+     "mean_price_paid": 0.2950131751208123,
+     "fee_over_mean_price_paid": 0.01694839560284867,
+     "net_per_dollar_staked": -0.015359370347429435
+    },
+    "diff_1min": {
+     "n_trades": 24810,
+     "hit_rate": 0.46586054010479644,
+     "net": {
+      "effect": -0.004656505111233694,
+      "n": 24810,
+      "G": 15,
+      "SE": 0.001281104952275757,
+      "p_rad": 0.0057,
+      "ci_wcb": [
+       -0.007977772360398741,
+       -0.0018799167012662152
+      ],
+      "MDE80": 0.0038597661269664796,
+      "effect_over_mde": -1.2064215701310894
+     },
+     "net_upper_bound": -0.0018799167012662152,
+     "net_lower_bound": -0.007977772360398741,
+     "net_ci_position": "below_zero",
+     "gross": {
+      "effect": 0.00034349488876630726,
+      "n": 24810,
+      "G": 15,
+      "SE": 0.0012811049522757573,
+      "p_rad": 0.7993,
+      "ci_wcb": [
+       -0.0029806710498050683,
+       0.0031200832987337865
+      ],
+      "MDE80": 0.0038597661269664804,
+      "effect_over_mde": 0.08899370517981912
+     },
+     "gross_ci_position": "straddles_zero",
+     "fee_over_gross": 14.556257352061188,
+     "mean_gap_at_trigger": 0.26150860415992394,
+     "gross_over_gap": 0.0013135127613477877,
+     "mean_abs_price_move": 0.025594969700892024,
+     "median_abs_price_move": 0.010000005032500203,
+     "share_moves_below_fee": 0.26396614268440144,
+     "mean_price_paid": 0.2821022982654751,
+     "fee_over_mean_price_paid": 0.017724066874828158,
+     "net_per_dollar_staked": -0.016506441598897022
+    },
+    "diff_5min": {
+     "n_trades": 24810,
+     "hit_rate": 0.3804111245465538,
+     "net": {
+      "effect": -0.011331837860350531,
+      "n": 24810,
+      "G": 15,
+      "SE": 0.004786558272794962,
+      "p_rad": 0.0363,
+      "ci_wcb": [
+       -0.02383769126831494,
+       -0.0007415041702008287
+      ],
+      "MDE80": 0.014421141260336367,
+      "effect_over_mde": -0.7857795479417016
+     },
+     "net_upper_bound": -0.0007415041702008287,
+     "net_lower_bound": -0.02383769126831494,
+     "net_ci_position": "below_zero",
+     "gross": {
+      "effect": -0.006331837860350531,
+      "n": 24810,
+      "G": 15,
+      "SE": 0.004786558272794962,
+      "p_rad": 0.2166,
+      "ci_wcb": [
+       -0.018837077850169966,
+       0.004257422022057242
+      ],
+      "MDE80": 0.014421141260336367,
+      "effect_over_mde": -0.43906635030096386
+     },
+     "gross_ci_position": "straddles_zero",
+     "fee_over_gross": null,
+     "mean_gap_at_trigger": 0.26150860415992394,
+     "gross_over_gap": -0.024212732428789744,
+     "mean_abs_price_move": 0.05948202311097156,
+     "median_abs_price_move": 0.0399998515598001,
+     "share_moves_below_fee": 0.11451027811366385,
+     "mean_price_paid": 0.2821022982654751,
+     "fee_over_mean_price_paid": 0.017724066874828158,
+     "net_per_dollar_staked": -0.040169250410312496
+    },
+    "diff_10min": {
+     "n_trades": 24810,
+     "hit_rate": 0.35243853284965737,
+     "net": {
+      "effect": -0.014220779342927295,
+      "n": 24810,
+      "G": 15,
+      "SE": 0.008866499310188767,
+      "p_rad": 0.1452,
+      "ci_wcb": [
+       -0.036958532817412064,
+       0.005085982893237205
+      ],
+      "MDE80": 0.02671335681081019,
+      "effect_over_mde": -0.5323471491674353
+     },
+     "net_upper_bound": 0.005085982893237205,
+     "net_lower_bound": -0.036958532817412064,
+     "net_ci_position": "straddles_zero",
+     "gross": {
+      "effect": -0.009220779342927293,
+      "n": 24810,
+      "G": 15,
+      "SE": 0.008866499310188767,
+      "p_rad": 0.3275,
+      "ci_wcb": [
+       -0.03195778005335192,
+       0.01010545318774406
+      ],
+      "MDE80": 0.02671335681081019,
+      "effect_over_mde": -0.3451748654514242
+     },
+     "gross_ci_position": "straddles_zero",
+     "fee_over_gross": null,
+     "mean_gap_at_trigger": 0.26150860415992394,
+     "gross_over_gap": -0.035259946312467726,
+     "mean_abs_price_move": 0.0803056791240133,
+     "median_abs_price_move": 0.05000013470548581,
+     "share_moves_below_fee": 0.09250302297460701,
+     "mean_price_paid": 0.2821022982654751,
+     "fee_over_mean_price_paid": 0.017724066874828158,
+     "net_per_dollar_staked": -0.05041000881724363
+    },
+    "diff_to_next_event": {
+     "n_trades": 24810,
+     "hit_rate": 0.4669085046352277,
+     "net": {
+      "effect": -0.005396253870359644,
+      "n": 24810,
+      "G": 15,
+      "SE": 0.001220724212351785,
+      "p_rad": 0.0053,
+      "ci_wcb": [
+       -0.008066375298575753,
+       -0.0028713071628593085
+      ],
+      "MDE80": 0.0036778485297659386,
+      "effect_over_mde": -1.4672311343673161
+     },
+     "net_upper_bound": -0.0028713071628593085,
+     "net_lower_bound": -0.008066375298575753,
+     "net_ci_position": "below_zero",
+     "gross": {
+      "effect": -0.00039625387035964194,
+      "n": 24810,
+      "G": 15,
+      "SE": 0.0012207242123517853,
+      "p_rad": 0.7443,
+      "ci_wcb": [
+       -0.0030663752985757523,
+       0.0021287016206002706
+      ],
+      "MDE80": 0.003677848529765939,
+      "effect_over_mde": -0.10774067152375626
+     },
+     "gross_ci_position": "straddles_zero",
+     "fee_over_gross": null,
+     "mean_gap_at_trigger": 0.26150860415992394,
+     "gross_over_gap": -0.0015152613109330635,
+     "mean_abs_price_move": 0.020284416422306387,
+     "median_abs_price_move": 0.010000000000000009,
+     "share_moves_below_fee": 0.2841999193873438,
+     "mean_price_paid": 0.2821022982654751,
+     "fee_over_mean_price_paid": 0.017724066874828158,
+     "net_per_dollar_staked": -0.019128712894360918
+    }
+   },
+   "both": {
+    "event_1min": {
+     "n_trades": 9795,
+     "hit_rate": 0.48187850944359367,
+     "net": {
+      "effect": -0.004599590656531515,
+      "n": 9795,
+      "G": 15,
+      "SE": 0.0015973083018655106,
+      "p_rad": 0.0041,
+      "ci_wcb": [
+       -0.008717298782855097,
+       -0.001622399532088701
+      ],
+      "MDE80": 0.004812436691397461,
+      "effect_over_mde": -0.9557716706701987
+     },
+     "net_upper_bound": -0.001622399532088701,
+     "net_lower_bound": -0.008717298782855097,
+     "net_ci_position": "below_zero",
+     "gross": {
+      "effect": 0.0004004093434684862,
+      "n": 9795,
+      "G": 15,
+      "SE": 0.0015973083018655109,
+      "p_rad": 0.8188,
+      "ci_wcb": [
+       -0.0037172987828550997,
+       0.0033776520006344123
+      ],
+      "MDE80": 0.004812436691397462,
+      "effect_over_mde": 0.0832030360387376
+     },
+     "gross_ci_position": "straddles_zero",
+     "fee_over_gross": 12.487221094014057,
+     "mean_gap_at_trigger": 0.2543448952295349,
+     "gross_over_gap": 0.0015742770976674592,
+     "mean_abs_price_move": 0.03015221501424968,
+     "median_abs_price_move": 0.019999999999999907,
+     "share_moves_below_fee": 0.18621745788667687,
+     "mean_price_paid": 0.2960234406850531,
+     "fee_over_mean_price_paid": 0.016890554303500675,
+     "net_per_dollar_staked": -0.015537927151603969
+    },
+    "event_5min": {
+     "n_trades": 9795,
+     "hit_rate": 0.422052067381317,
+     "net": {
+      "effect": -0.0078017045408117856,
+      "n": 9795,
+      "G": 15,
+      "SE": 0.005358311152496648,
+      "p_rad": 0.1782,
+      "ci_wcb": [
+       -0.020282043277864023,
+       0.004712102077787075
+      ],
+      "MDE80": 0.01614374204659349,
+      "effect_over_mde": -0.4832649405754122
+     },
+     "net_upper_bound": 0.004712102077787075,
+     "net_lower_bound": -0.020282043277864023,
+     "net_ci_position": "straddles_zero",
+     "gross": {
+      "effect": -0.002801704540811786,
+      "n": 9795,
+      "G": 15,
+      "SE": 0.005358311152496648,
+      "p_rad": 0.6195,
+      "ci_wcb": [
+       -0.015275401854373516,
+       0.009712102077794138
+      ],
+      "MDE80": 0.01614374204659349,
+      "effect_over_mde": -0.1735474051013456
+     },
+     "gross_ci_position": "straddles_zero",
+     "fee_over_gross": null,
+     "mean_gap_at_trigger": 0.2543448952295349,
+     "gross_over_gap": -0.011015375552488965,
+     "mean_abs_price_move": 0.060054900428404764,
+     "median_abs_price_move": 0.039999999999999925,
+     "share_moves_below_fee": 0.09453802960694231,
+     "mean_price_paid": 0.2960234406850531,
+     "fee_over_mean_price_paid": 0.016890554303500675,
+     "net_per_dollar_staked": -0.026355022841289853
+    },
+    "event_10min": {
+     "n_trades": 9795,
+     "hit_rate": 0.36406329760081674,
+     "net": {
+      "effect": -0.014925299349986158,
+      "n": 9795,
+      "G": 15,
+      "SE": 0.00931384764269413,
+      "p_rad": 0.1286,
+      "ci_wcb": [
+       -0.03922066237740828,
+       0.004148933059627246
+      ],
+      "MDE80": 0.02806114641828294,
+      "effect_over_mde": -0.5318848748197165
+     },
+     "net_upper_bound": 0.004148933059627246,
+     "net_lower_bound": -0.03922066237740828,
+     "net_ci_position": "straddles_zero",
+     "gross": {
+      "effect": -0.009925299349986158,
+      "n": 9795,
+      "G": 15,
+      "SE": 0.009313847642694129,
+      "p_rad": 0.3027,
+      "ci_wcb": [
+       -0.034220651099816514,
+       0.009148933059627239
+      ],
+      "MDE80": 0.028061146418282938,
+      "effect_over_mde": -0.3537025609017683
+     },
+     "gross_ci_position": "straddles_zero",
+     "fee_over_gross": null,
+     "mean_gap_at_trigger": 0.2543448952295349,
+     "gross_over_gap": -0.03902299411603689,
+     "mean_abs_price_move": 0.08149235730994464,
+     "median_abs_price_move": 0.05999980639989155,
+     "share_moves_below_fee": 0.06840224604389995,
+     "mean_price_paid": 0.2960234406850531,
+     "fee_over_mean_price_paid": 0.016890554303500675,
+     "net_per_dollar_staked": -0.0504193158333889
+    },
+    "event_to_next_event": {
+     "n_trades": 9795,
+     "hit_rate": 0.4891271056661562,
+     "net": {
+      "effect": -0.005538953353418549,
+      "n": 9795,
+      "G": 15,
+      "SE": 0.001446916608877737,
+      "p_rad": 0.0008,
+      "ci_wcb": [
+       -0.009262430055124305,
+       -0.0025345568427833846
+      ],
+      "MDE80": 0.00435933036209931,
+      "effect_over_mde": -1.2705972920921669
+     },
+     "net_upper_bound": -0.0025345568427833846,
+     "net_lower_bound": -0.009262430055124305,
+     "net_ci_position": "below_zero",
+     "gross": {
+      "effect": -0.0005389533534185476,
+      "n": 9795,
+      "G": 15,
+      "SE": 0.0014469166088777372,
+      "p_rad": 0.7205,
+      "ci_wcb": [
+       -0.004262593473221526,
+       0.002465719773262295
+      ],
+      "MDE80": 0.004359330362099311,
+      "effect_over_mde": -0.12363214270345073
+     },
+     "gross_ci_position": "straddles_zero",
+     "fee_over_gross": null,
+     "mean_gap_at_trigger": 0.2543448952295349,
+     "gross_over_gap": -0.0021189863194705214,
+     "mean_abs_price_move": 0.020195157773855034,
+     "median_abs_price_move": 0.010000000000000009,
+     "share_moves_below_fee": 0.27524247064828994,
+     "mean_price_paid": 0.2960234406850531,
+     "fee_over_mean_price_paid": 0.016890554303500675,
+     "net_per_dollar_staked": -0.01871119848009463
+    },
+    "diff_1min": {
+     "n_trades": 24780,
+     "hit_rate": 0.45673930589184825,
+     "net": {
+      "effect": -0.005219783776596961,
+      "n": 24780,
+      "G": 15,
+      "SE": 0.001299679141730723,
+      "p_rad": 0.0035,
+      "ci_wcb": [
+       -0.008550369165192069,
+       -0.0023958930586860344
+      ],
+      "MDE80": 0.003915727215218291,
+      "effect_over_mde": -1.3330304920911025
+     },
+     "net_upper_bound": -0.0023958930586860344,
+     "net_lower_bound": -0.008550369165192069,
+     "net_ci_position": "below_zero",
+     "gross": {
+      "effect": -0.00021978377659695854,
+      "n": 24780,
+      "G": 15,
+      "SE": 0.001299679141730723,
+      "p_rad": 0.8665,
+      "ci_wcb": [
+       -0.003545023009501122,
+       0.0026041069413139674
+      ],
+      "MDE80": 0.003915727215218291,
+      "effect_over_mde": -0.05612846976234176
+     },
+     "gross_ci_position": "straddles_zero",
+     "fee_over_gross": null,
+     "mean_gap_at_trigger": 0.261397167317284,
+     "gross_over_gap": -0.0008408039721799467,
+     "mean_abs_price_move": 0.02553370144533257,
+     "median_abs_price_move": 0.010000005544000101,
+     "share_moves_below_fee": 0.2642857142857143,
+     "mean_price_paid": 0.2829345397689598,
+     "fee_over_mean_price_paid": 0.017671932186444705,
+     "net_per_dollar_staked": -0.01844873298558514
+    },
+    "diff_5min": {
+     "n_trades": 24780,
+     "hit_rate": 0.3777643260694108,
+     "net": {
+      "effect": -0.011857622480115538,
+      "n": 24780,
+      "G": 15,
+      "SE": 0.004836809511255395,
+      "p_rad": 0.0308,
+      "ci_wcb": [
+       -0.024485382150893572,
+       -0.0011891762394836145
+      ],
+      "MDE80": 0.014572540275462448,
+      "effect_over_mde": -0.8136963258273956
+     },
+     "net_upper_bound": -0.0011891762394836145,
+     "net_lower_bound": -0.024485382150893572,
+     "net_ci_position": "below_zero",
+     "gross": {
+      "effect": -0.006857622480115536,
+      "n": 24780,
+      "G": 15,
+      "SE": 0.004836809511255396,
+      "p_rad": 0.1921,
+      "ci_wcb": [
+       -0.0194854273251014,
+       0.0038118372580015145
+      ],
+      "MDE80": 0.01457254027546245,
+      "effect_over_mde": -0.4705852480409709
+     },
+     "gross_ci_position": "straddles_zero",
+     "fee_over_gross": null,
+     "mean_gap_at_trigger": 0.261397167317284,
+     "gross_over_gap": -0.026234494239150457,
+     "mean_abs_price_move": 0.05939038321394187,
+     "median_abs_price_move": 0.039999853107869354,
+     "share_moves_below_fee": 0.11493139628732849,
+     "mean_price_paid": 0.2829345397689598,
+     "fee_over_mean_price_paid": 0.017671932186444705,
+     "net_per_dollar_staked": -0.0419094200722128
+    },
+    "diff_10min": {
+     "n_trades": 24780,
+     "hit_rate": 0.35040355125100886,
+     "net": {
+      "effect": -0.014738026538523153,
+      "n": 24780,
+      "G": 15,
+      "SE": 0.00891772172355919,
+      "p_rad": 0.1343,
+      "ci_wcb": [
+       -0.03754929683570063,
+       0.004686317610720171
+      ],
+      "MDE80": 0.026867681821979204,
+      "effect_over_mde": -0.5485410552415675
+     },
+     "net_upper_bound": 0.004686317610720171,
+     "net_lower_bound": -0.03754929683570063,
+     "net_ci_position": "straddles_zero",
+     "gross": {
+      "effect": -0.009738026538523152,
+      "n": 24780,
+      "G": 15,
+      "SE": 0.00891772172355919,
+      "p_rad": 0.304,
+      "ci_wcb": [
+       -0.03262161808599028,
+       0.00968579757219869
+      ],
+      "MDE80": 0.026867681821979204,
+      "effect_over_mde": -0.36244386854979516
+     },
+     "gross_ci_position": "straddles_zero",
+     "fee_over_gross": null,
+     "mean_gap_at_trigger": 0.261397167317284,
+     "gross_over_gap": -0.03725375694948955,
+     "mean_abs_price_move": 0.08020228968948692,
+     "median_abs_price_move": 0.05000012666147713,
+     "share_moves_below_fee": 0.09265536723163842,
+     "mean_price_paid": 0.2829345397689598,
+     "fee_over_mean_price_paid": 0.017671932186444705,
+     "net_per_dollar_staked": -0.05208988111016071
+    },
+    "diff_to_next_event": {
+     "n_trades": 24780,
+     "hit_rate": 0.4559725585149314,
+     "net": {
+      "effect": -0.006013318849950417,
+      "n": 24780,
+      "G": 15,
+      "SE": 0.0012187780680113828,
+      "p_rad": 0.0041,
+      "ci_wcb": [
+       -0.008718236036792807,
+       -0.003476742110386404
+      ],
+      "MDE80": 0.00367198510539159,
+      "effect_over_mde": -1.6376207085156846
+     },
+     "net_upper_bound": -0.003476742110386404,
+     "net_lower_bound": -0.008718236036792807,
+     "net_ci_position": "below_zero",
+     "gross": {
+      "effect": -0.0010133188499504148,
+      "n": 24780,
+      "G": 15,
+      "SE": 0.0012187780680113834,
+      "p_rad": 0.4256,
+      "ci_wcb": [
+       -0.003718236036792807,
+       0.0015249510363165388
+      ],
+      "MDE80": 0.0036719851053915917,
+      "effect_over_mde": -0.2759594118349103
+     },
+     "gross_ci_position": "straddles_zero",
+     "fee_over_gross": null,
+     "mean_gap_at_trigger": 0.261397167317284,
+     "gross_over_gap": -0.0038765487030716283,
+     "mean_abs_price_move": 0.020152060793185156,
+     "median_abs_price_move": 0.010000000000000009,
+     "share_moves_below_fee": 0.2851089588377724,
+     "mean_price_paid": 0.2829345397689598,
+     "fee_over_mean_price_paid": 0.017671932186444705,
+     "net_per_dollar_staked": -0.021253392586358676
+    }
+   }
+  },
+  "stern2": {
+   "as_specified": {
+    "event_1min": {
+     "n_trades": 10917,
+     "hit_rate": 0.6248053494549785,
+     "net": {
+      "effect": 0.011565111984724465,
+      "n": 10917,
+      "G": 15,
+      "SE": 0.0028774687605174886,
+      "p_rad": 0.0002,
+      "ci_wcb": [
+       0.006373588725529306,
+       0.021408249354757918
+      ],
+      "MDE80": 0.008669357208806565,
+      "effect_over_mde": 1.3340218549278733
+     },
+     "net_upper_bound": 0.021408249354757918,
+     "net_lower_bound": 0.006373588725529306,
+     "net_ci_position": "above_zero",
+     "gross": {
+      "effect": 0.016565111984724466,
+      "n": 10917,
+      "G": 15,
+      "SE": 0.0028774687605174886,
+      "p_rad": 0.0002,
+      "ci_wcb": [
+       0.011373588710725774,
+       0.026411492758578653
+      ],
+      "MDE80": 0.008669357208806565,
+      "effect_over_mde": 1.910765883299535
+     },
+     "gross_ci_position": "above_zero",
+     "fee_over_gross": 0.3018391909822738,
+     "mean_gap_at_trigger": 0.17846238302934542,
+     "gross_over_gap": 0.09282130891416251,
+     "mean_abs_price_move": 0.03398273175743778,
+     "median_abs_price_move": 0.020000012923077404,
+     "share_moves_below_fee": 0.12915636163781258,
+     "mean_price_paid": 0.3813467014260357,
+     "fee_over_mean_price_paid": 0.013111428475197594,
+     "net_per_dollar_staked": 0.030327027719073068
+    },
+    "event_5min": {
+     "n_trades": 10917,
+     "hit_rate": 0.6039204909773748,
+     "net": {
+      "effect": 0.019969234750265377,
+      "n": 10917,
+      "G": 15,
+      "SE": 0.004840961771818391,
+      "p_rad": 0.001,
+      "ci_wcb": [
+       0.009843677060626258,
+       0.03450790742371809
+      ],
+      "MDE80": 0.01458505037827871,
+      "effect_over_mde": 1.3691577493626796
+     },
+     "net_upper_bound": 0.03450790742371809,
+     "net_lower_bound": 0.009843677060626258,
+     "net_ci_position": "above_zero",
+     "gross": {
+      "effect": 0.02496923475026537,
+      "n": 10917,
+      "G": 15,
+      "SE": 0.00484096177181839,
+      "p_rad": 0.0002,
+      "ci_wcb": [
+       0.0148182811733981,
+       0.03948720717721279
+      ],
+      "MDE80": 0.014585050378278706,
+      "effect_over_mde": 1.7119745288951262
+     },
+     "gross_ci_position": "above_zero",
+     "fee_over_gross": 0.20024642525125286,
+     "mean_gap_at_trigger": 0.17846238302934542,
+     "gross_over_gap": 0.13991315327308815,
+     "mean_abs_price_move": 0.06483384675899083,
+     "median_abs_price_move": 0.040000108800091305,
+     "share_moves_below_fee": 0.05917376568654392,
+     "mean_price_paid": 0.3813467014260357,
+     "fee_over_mean_price_paid": 0.013111428475197594,
+     "net_per_dollar_staked": 0.05236503862650695
+    },
+    "event_10min": {
+     "n_trades": 10917,
+     "hit_rate": 0.5749748099294678,
+     "net": {
+      "effect": 0.024815523385646285,
+      "n": 10917,
+      "G": 15,
+      "SE": 0.007792016568469577,
+      "p_rad": 0.0196,
+      "ci_wcb": [
+       0.0038537991307737423,
+       0.040846579002680516
+      ],
+      "MDE80": 0.023476110648323178,
+      "effect_over_mde": 1.057054286265207
+     },
+     "net_upper_bound": 0.040846579002680516,
+     "net_lower_bound": 0.0038537991307737423,
+     "net_ci_position": "above_zero",
+     "gross": {
+      "effect": 0.029815523385646282,
+      "n": 10917,
+      "G": 15,
+      "SE": 0.007792016568469575,
+      "p_rad": 0.0044,
+      "ci_wcb": [
+       0.008854480152619497,
+       0.04584611266003727
+      ],
+      "MDE80": 0.023476110648323174,
+      "effect_over_mde": 1.2700367549075218
+     },
+     "gross_ci_position": "above_zero",
+     "fee_over_gross": 0.16769787789159146,
+     "mean_gap_at_trigger": 0.17846238302934542,
+     "gross_over_gap": 0.16706895245674028,
+     "mean_abs_price_move": 0.09088541384480038,
+     "median_abs_price_move": 0.06000017000008501,
+     "share_moves_below_fee": 0.03920490977374737,
+     "mean_price_paid": 0.3813467014260357,
+     "fee_over_mean_price_paid": 0.013111428475197594,
+     "net_per_dollar_staked": 0.06507339198909891
+    },
+    "event_to_next_event": {
+     "n_trades": 10917,
+     "hit_rate": 0.6574150407621141,
+     "net": {
+      "effect": 0.013063024419086224,
+      "n": 10917,
+      "G": 15,
+      "SE": 0.004171063837227644,
+      "p_rad": 0.0002,
+      "ci_wcb": [
+       0.005469040059770166,
+       0.027870959571729827
+      ],
+      "MDE80": 0.012566754100627905,
+      "effect_over_mde": 1.0394907320127735
+     },
+     "net_upper_bound": 0.027870959571729827,
+     "net_lower_bound": 0.005469040059770166,
+     "net_ci_position": "above_zero",
+     "gross": {
+      "effect": 0.018063024419086224,
+      "n": 10917,
+      "G": 15,
+      "SE": 0.004171063837227644,
+      "p_rad": 0.0002,
+      "ci_wcb": [
+       0.010469000946532588,
+       0.03287095957172983
+      ],
+      "MDE80": 0.012566754100627905,
+      "effect_over_mde": 1.437365947837214
+     },
+     "gross_ci_position": "above_zero",
+     "fee_over_gross": 0.2768085722519851,
+     "mean_gap_at_trigger": 0.17846238302934542,
+     "gross_over_gap": 0.1012147440400145,
+     "mean_abs_price_move": 0.025098487155418178,
+     "median_abs_price_move": 0.01000002246913656,
+     "share_moves_below_fee": 0.2231382247870294,
+     "mean_price_paid": 0.3813467014260357,
+     "fee_over_mean_price_paid": 0.013111428475197594,
+     "net_per_dollar_staked": 0.03425498206812173
+    },
+    "diff_1min": {
+     "n_trades": 24810,
+     "hit_rate": 0.5388149939540507,
+     "net": {
+      "effect": 0.003290207720535536,
+      "n": 24810,
+      "G": 15,
+      "SE": 0.0022343981552761356,
+      "p_rad": 0.1465,
+      "ci_wcb": [
+       -0.0011577669301506745,
+       0.011474924720095758
+      ],
+      "MDE80": 0.006731887421534884,
+      "effect_over_mde": 0.4887496647686604
+     },
+     "net_upper_bound": 0.011474924720095758,
+     "net_lower_bound": -0.0011577669301506745,
+     "net_ci_position": "straddles_zero",
+     "gross": {
+      "effect": 0.008290207720535538,
+      "n": 24810,
+      "G": 15,
+      "SE": 0.002234398155276137,
+      "p_rad": 0.0007,
+      "ci_wcb": [
+       0.0038422254124985426,
+       0.016475158659437716
+      ],
+      "MDE80": 0.0067318874215348875,
+      "effect_over_mde": 1.2314834163767625
+     },
+     "gross_ci_position": "above_zero",
+     "fee_over_gross": 0.6031211965430712,
+     "mean_gap_at_trigger": 0.17955295443378635,
+     "gross_over_gap": 0.04617138017404617,
+     "mean_abs_price_move": 0.028914468282152238,
+     "median_abs_price_move": 0.010000180180075702,
+     "share_moves_below_fee": 0.20729544538492542,
+     "mean_price_paid": 0.401593841225905,
+     "fee_over_mean_price_paid": 0.012450390137301419,
+     "net_per_dollar_staked": 0.008192873950685724
+    },
+    "diff_5min": {
+     "n_trades": 24810,
+     "hit_rate": 0.5355098750503829,
+     "net": {
+      "effect": 0.006220040927980486,
+      "n": 24810,
+      "G": 15,
+      "SE": 0.00533424853574325,
+      "p_rad": 0.3083,
+      "ci_wcb": [
+       -0.009299274265253897,
+       0.016207230323341353
+      ],
+      "MDE80": 0.01607124519697476,
+      "effect_over_mde": 0.38702918484196497
+     },
+     "net_upper_bound": 0.016207230323341353,
+     "net_lower_bound": -0.009299274265253897,
+     "net_ci_position": "straddles_zero",
+     "gross": {
+      "effect": 0.01122004092798049,
+      "n": 24810,
+      "G": 15,
+      "SE": 0.00533424853574325,
+      "p_rad": 0.1531,
+      "ci_wcb": [
+       -0.004299274265253896,
+       0.02120723032334135
+      ],
+      "MDE80": 0.01607124519697476,
+      "effect_over_mde": 0.6981438457607841
+     },
+     "gross_ci_position": "straddles_zero",
+     "fee_over_gross": 0.44563117301390776,
+     "mean_gap_at_trigger": 0.17955295443378635,
+     "gross_over_gap": 0.062488756942833255,
+     "mean_abs_price_move": 0.06882719339467505,
+     "median_abs_price_move": 0.04000001128250255,
+     "share_moves_below_fee": 0.0735993550987505,
+     "mean_price_paid": 0.401593841225905,
+     "fee_over_mean_price_paid": 0.012450390137301419,
+     "net_per_dollar_staked": 0.015488387244667882
+    },
+    "diff_10min": {
+     "n_trades": 24810,
+     "hit_rate": 0.5419991938734381,
+     "net": {
+      "effect": 0.015019313832746886,
+      "n": 24810,
+      "G": 15,
+      "SE": 0.010202363863758522,
+      "p_rad": 0.2341,
+      "ci_wcb": [
+       -0.014128362834317171,
+       0.03498404018162024
+      ],
+      "MDE80": 0.030738104935407157,
+      "effect_over_mde": 0.4886219844817489
+     },
+     "net_upper_bound": 0.03498404018162024,
+     "net_lower_bound": -0.014128362834317171,
+     "net_ci_position": "straddles_zero",
+     "gross": {
+      "effect": 0.02001931383274689,
+      "n": 24810,
+      "G": 15,
+      "SE": 0.010202363863758522,
+      "p_rad": 0.1541,
+      "ci_wcb": [
+       -0.009138935648932922,
+       0.03998418145283992
+      ],
+      "MDE80": 0.030738104935407157,
+      "effect_over_mde": 0.6512865342484626
+     },
+     "gross_ci_position": "straddles_zero",
+     "fee_over_gross": 0.24975881000582428,
+     "mean_gap_at_trigger": 0.17955295443378635,
+     "gross_over_gap": 0.11149531844729071,
+     "mean_abs_price_move": 0.09670690751475657,
+     "median_abs_price_move": 0.0699999509573509,
+     "share_moves_below_fee": 0.046473196291817814,
+     "mean_price_paid": 0.401593841225905,
+     "fee_over_mean_price_paid": 0.012450390137301419,
+     "net_per_dollar_staked": 0.037399263362453326
+    },
+    "diff_to_next_event": {
+     "n_trades": 24810,
+     "hit_rate": 0.5657396211205159,
+     "net": {
+      "effect": 0.006485769384366495,
+      "n": 24810,
+      "G": 15,
+      "SE": 0.003469949111147583,
+      "p_rad": 0.038,
+      "ci_wcb": [
+       0.0002639119259475538,
+       0.02078040168555384
+      ],
+      "MDE80": 0.010454406579034134,
+      "effect_over_mde": 0.62038618216489
+     },
+     "net_upper_bound": 0.02078040168555384,
+     "net_lower_bound": 0.0002639119259475538,
+     "net_ci_position": "above_zero",
+     "gross": {
+      "effect": 0.011485769384366495,
+      "n": 24810,
+      "G": 15,
+      "SE": 0.003469949111147583,
+      "p_rad": 0.0002,
+      "ci_wcb": [
+       0.005263149942172112,
+       0.02578040168555384
+      ],
+      "MDE80": 0.010454406579034134,
+      "effect_over_mde": 1.0986534049097263
+     },
+     "gross_ci_position": "above_zero",
+     "fee_over_gross": 0.4353212947846226,
+     "mean_gap_at_trigger": 0.17955295443378635,
+     "gross_over_gap": 0.0639687017158055,
+     "mean_abs_price_move": 0.02331788940918576,
+     "median_abs_price_move": 0.01000000000000012,
+     "share_moves_below_fee": 0.2373236598145909,
+     "mean_price_paid": 0.401593841225905,
+     "fee_over_mean_price_paid": 0.012450390137301419,
+     "net_per_dollar_staked": 0.016150071835185617
+    }
+   },
+   "next_trade_entry": {
+    "event_1min": {
+     "n_trades": 10917,
+     "hit_rate": 0.6001648804616653,
+     "net": {
+      "effect": 0.00803880453394571,
+      "n": 10917,
+      "G": 15,
+      "SE": 0.002157251245501737,
+      "p_rad": 0.0005,
+      "ci_wcb": [
+       0.0040258619804206894,
+       0.015062444003505971
+      ],
+      "MDE80": 0.006499456012524713,
+      "effect_over_mde": 1.236842670902705
+     },
+     "net_upper_bound": 0.015062444003505971,
+     "net_lower_bound": 0.0040258619804206894,
+     "net_ci_position": "above_zero",
+     "gross": {
+      "effect": 0.013038804533945713,
+      "n": 10917,
+      "G": 15,
+      "SE": 0.002157251245501738,
+      "p_rad": 0.0002,
+      "ci_wcb": [
+       0.009025194817696248,
+       0.02006279166816248
+      ],
+      "MDE80": 0.0064994560125247154,
+      "effect_over_mde": 2.006137822737689
+     },
+     "gross_ci_position": "above_zero",
+     "fee_over_gross": 0.38347073820938204,
+     "mean_gap_at_trigger": 0.17846238302934542,
+     "gross_over_gap": 0.07306192102008231,
+     "mean_abs_price_move": 0.03263101884770151,
+     "median_abs_price_move": 0.020000001440000026,
+     "share_moves_below_fee": 0.1311715672803884,
+     "mean_price_paid": 0.38511368904437787,
+     "fee_over_mean_price_paid": 0.01298317910331106,
+     "net_per_dollar_staked": 0.020873847808145232
+    },
+    "event_5min": {
+     "n_trades": 10917,
+     "hit_rate": 0.5900888522487863,
+     "net": {
+      "effect": 0.016304299758620026,
+      "n": 10917,
+      "G": 15,
+      "SE": 0.0043979979126876415,
+      "p_rad": 0.0053,
+      "ci_wcb": [
+       0.006427668761488296,
+       0.02862458171872281
+      ],
+      "MDE80": 0.013250470494010805,
+      "effect_over_mde": 1.230469496610671
+     },
+     "net_upper_bound": 0.02862458171872281,
+     "net_lower_bound": 0.006427668761488296,
+     "net_ci_position": "above_zero",
+     "gross": {
+      "effect": 0.021304299758620027,
+      "n": 10917,
+      "G": 15,
+      "SE": 0.0043979979126876415,
+      "p_rad": 0.0004,
+      "ci_wcb": [
+       0.011427668761488307,
+       0.033624454272685435
+      ],
+      "MDE80": 0.013250470494010805,
+      "effect_over_mde": 1.6078145880366694
+     },
+     "gross_ci_position": "above_zero",
+     "fee_over_gross": 0.23469440707512237,
+     "mean_gap_at_trigger": 0.17846238302934542,
+     "gross_over_gap": 0.1193769768002978,
+     "mean_abs_price_move": 0.06369045570932949,
+     "median_abs_price_move": 0.040000037520012965,
+     "share_moves_below_fee": 0.061097371072639,
+     "mean_price_paid": 0.38511368904437787,
+     "fee_over_mean_price_paid": 0.01298317910331106,
+     "net_per_dollar_staked": 0.04233632878404701
+    },
+    "event_10min": {
+     "n_trades": 10917,
+     "hit_rate": 0.5631583768434552,
+     "net": {
+      "effect": 0.02101832330231346,
+      "n": 10917,
+      "G": 15,
+      "SE": 0.007694376805184807,
+      "p_rad": 0.0474,
+      "ci_wcb": [
+       0.00014901628308739857,
+       0.03653966150113692
+      ],
+      "MDE80": 0.023181937520429078,
+      "effect_over_mde": 0.9066681024306561
+     },
+     "net_upper_bound": 0.03653966150113692,
+     "net_lower_bound": 0.00014901628308739857,
+     "net_ci_position": "above_zero",
+     "gross": {
+      "effect": 0.026018323302313462,
+      "n": 10917,
+      "G": 15,
+      "SE": 0.007694376805184807,
+      "p_rad": 0.0123,
+      "ci_wcb": [
+       0.005149016283087403,
+       0.04153769434355802
+      ],
+      "MDE80": 0.023181937520429078,
+      "effect_over_mde": 1.122353266606159
+     },
+     "gross_ci_position": "above_zero",
+     "fee_over_gross": 0.19217226036834653,
+     "mean_gap_at_trigger": 0.17846238302934542,
+     "gross_over_gap": 0.14579163889140237,
+     "mean_abs_price_move": 0.09000929743386629,
+     "median_abs_price_move": 0.06000014067231385,
+     "share_moves_below_fee": 0.038746908491343775,
+     "mean_price_paid": 0.38511368904437787,
+     "fee_over_mean_price_paid": 0.01298317910331106,
+     "net_per_dollar_staked": 0.0545769311770464
+    },
+    "event_to_next_event": {
+     "n_trades": 10917,
+     "hit_rate": 0.6236145461207291,
+     "net": {
+      "effect": 0.009181692873327327,
+      "n": 10917,
+      "G": 15,
+      "SE": 0.003360570504264014,
+      "p_rad": 0.0003,
+      "ci_wcb": [
+       0.0031316775213491243,
+       0.020811102536317717
+      ],
+      "MDE80": 0.010124866176341889,
+      "effect_over_mde": 0.9068458499512405
+     },
+     "net_upper_bound": 0.020811102536317717,
+     "net_lower_bound": 0.0031316775213491243,
+     "net_ci_position": "above_zero",
+     "gross": {
+      "effect": 0.014181692873327328,
+      "n": 10917,
+      "G": 15,
+      "SE": 0.003360570504264014,
+      "p_rad": 0.0002,
+      "ci_wcb": [
+       0.008131677521349126,
+       0.025811102536317722
+      ],
+      "MDE80": 0.010124866176341889,
+      "effect_over_mde": 1.4006795375196919
+     },
+     "gross_ci_position": "above_zero",
+     "fee_over_gross": 0.3525672177969606,
+     "mean_gap_at_trigger": 0.17846238302934542,
+     "gross_over_gap": 0.07946600640761009,
+     "mean_abs_price_move": 0.022617193202684596,
+     "median_abs_price_move": 0.010000001565121985,
+     "share_moves_below_fee": 0.23724466428506,
+     "mean_price_paid": 0.38511368904437787,
+     "fee_over_mean_price_paid": 0.01298317910331106,
+     "net_per_dollar_staked": 0.023841512609200685
+    },
+    "diff_1min": {
+     "n_trades": 24810,
+     "hit_rate": 0.5222087867795244,
+     "net": {
+      "effect": 0.0015390237823303895,
+      "n": 24810,
+      "G": 15,
+      "SE": 0.001965831835921221,
+      "p_rad": 0.4511,
+      "ci_wcb": [
+       -0.0029199364853764514,
+       0.0079509830868723
+      ],
+      "MDE80": 0.00592273967727807,
+      "effect_over_mde": 0.25984997926461
+     },
+     "net_upper_bound": 0.0079509830868723,
+     "net_lower_bound": -0.0029199364853764514,
+     "net_ci_position": "straddles_zero",
+     "gross": {
+      "effect": 0.006539023782330389,
+      "n": 24810,
+      "G": 15,
+      "SE": 0.0019658318359212215,
+      "p_rad": 0.0054,
+      "ci_wcb": [
+       0.002080025357093392,
+       0.012954299963257863
+      ],
+      "MDE80": 0.005922739677278072,
+      "effect_over_mde": 1.1040538903670918
+     },
+     "gross_ci_position": "above_zero",
+     "fee_over_gross": 0.7646401307655271,
+     "mean_gap_at_trigger": 0.17955295443378635,
+     "gross_over_gap": 0.036418358043458325,
+     "mean_abs_price_move": 0.02857215455074876,
+     "median_abs_price_move": 0.010000186197624966,
+     "share_moves_below_fee": 0.207496977025393,
+     "mean_price_paid": 0.40347152708281403,
+     "fee_over_mean_price_paid": 0.012392448201118617,
+     "net_per_dollar_staked": 0.0038144545005638023
+    },
+    "diff_5min": {
+     "n_trades": 24810,
+     "hit_rate": 0.5288593309149536,
+     "net": {
+      "effect": 0.004434142680164142,
+      "n": 24810,
+      "G": 15,
+      "SE": 0.005408906455528442,
+      "p_rad": 0.4443,
+      "ci_wcb": [
+       -0.011070217325783819,
+       0.014599049281631405
+      ],
+      "MDE80": 0.016296177673728342,
+      "effect_over_mde": 0.2720970996353694
+     },
+     "net_upper_bound": 0.014599049281631405,
+     "net_lower_bound": -0.011070217325783819,
+     "net_ci_position": "straddles_zero",
+     "gross": {
+      "effect": 0.009434142680164147,
+      "n": 24810,
+      "G": 15,
+      "SE": 0.005408906455528442,
+      "p_rad": 0.2096,
+      "ci_wcb": [
+       -0.006070217325783814,
+       0.019599357890639674
+      ],
+      "MDE80": 0.016296177673728342,
+      "effect_over_mde": 0.5789175148337558
+     },
+     "gross_ci_position": "straddles_zero",
+     "fee_over_gross": 0.5299898644222121,
+     "mean_gap_at_trigger": 0.17955295443378635,
+     "gross_over_gap": 0.05254239736636119,
+     "mean_abs_price_move": 0.06846162951739061,
+     "median_abs_price_move": 0.04000000950723959,
+     "share_moves_below_fee": 0.07291414752116082,
+     "mean_price_paid": 0.40347152708281403,
+     "fee_over_mean_price_paid": 0.012392448201118617,
+     "net_per_dollar_staked": 0.010989976696060687
+    },
+    "diff_10min": {
+     "n_trades": 24810,
+     "hit_rate": 0.5361950826279726,
+     "net": {
+      "effect": 0.013188751147363875,
+      "n": 24810,
+      "G": 15,
+      "SE": 0.01025471613610604,
+      "p_rad": 0.2925,
+      "ci_wcb": [
+       -0.015901076091307743,
+       0.03320823226957553
+      ],
+      "MDE80": 0.03089583403255702,
+      "effect_over_mde": 0.42687797757671797
+     },
+     "net_upper_bound": 0.03320823226957553,
+     "net_lower_bound": -0.015901076091307743,
+     "net_ci_position": "straddles_zero",
+     "gross": {
+      "effect": 0.018188751147363878,
+      "n": 24810,
+      "G": 15,
+      "SE": 0.01025471613610604,
+      "p_rad": 0.1834,
+      "ci_wcb": [
+       -0.010901077603627497,
+       0.03819184793869318
+      ],
+      "MDE80": 0.03089583403255702,
+      "effect_over_mde": 0.5887120939411173
+     },
+     "gross_ci_position": "straddles_zero",
+     "fee_over_gross": 0.2748951788657935,
+     "mean_gap_at_trigger": 0.17955295443378635,
+     "gross_over_gap": 0.10130020530556813,
+     "mean_abs_price_move": 0.09634634785098851,
+     "median_abs_price_move": 0.06999995627328501,
+     "share_moves_below_fee": 0.04607013301088271,
+     "mean_price_paid": 0.40347152708281403,
+     "fee_over_mean_price_paid": 0.012392448201118617,
+     "net_per_dollar_staked": 0.032688183086230116
+    },
+    "diff_to_next_event": {
+     "n_trades": 24810,
+     "hit_rate": 0.5458686013704152,
+     "net": {
+      "effect": 0.004444267562184229,
+      "n": 24810,
+      "G": 15,
+      "SE": 0.0029867795989868867,
+      "p_rad": 0.1271,
+      "ci_wcb": [
+       -0.0008813166319807615,
+       0.01651473385013877
+      ],
+      "MDE80": 0.008998693436010275,
+      "effect_over_mde": 0.4938792052187824
+     },
+     "net_upper_bound": 0.01651473385013877,
+     "net_lower_bound": -0.0008813166319807615,
+     "net_ci_position": "straddles_zero",
+     "gross": {
+      "effect": 0.00944426756218423,
+      "n": 24810,
+      "G": 15,
+      "SE": 0.0029867795989868867,
+      "p_rad": 0.0002,
+      "ci_wcb": [
+       0.004120445012959212,
+       0.02151913387047826
+      ],
+      "MDE80": 0.008998693436010275,
+      "effect_over_mde": 1.049515424582739
+     },
+     "gross_ci_position": "above_zero",
+     "fee_over_gross": 0.5294216800909461,
+     "mean_gap_at_trigger": 0.17955295443378635,
+     "gross_over_gap": 0.05259878675884995,
+     "mean_abs_price_move": 0.0225943857281067,
+     "median_abs_price_move": 0.010000000000000064,
+     "share_moves_below_fee": 0.23748488512696495,
+     "mean_price_paid": 0.40347152708281403,
+     "fee_over_mean_price_paid": 0.012392448201118617,
+     "net_per_dollar_staked": 0.011015071111255955
+    }
+   },
+   "events_5s_late": {
+    "event_1min": {
+     "n_trades": 10538,
+     "hit_rate": 0.569937369519833,
+     "net": {
+      "effect": 0.004229315232194555,
+      "n": 10538,
+      "G": 15,
+      "SE": 0.0016446441652800522,
+      "p_rad": 0.0376,
+      "ci_wcb": [
+       0.00033359790466290967,
+       0.009209685210239259
+      ],
+      "MDE80": 0.004955052143686207,
+      "effect_over_mde": 0.8535359688562723
+     },
+     "net_upper_bound": 0.009209685210239259,
+     "net_lower_bound": 0.00033359790466290967,
+     "net_ci_position": "above_zero",
+     "gross": {
+      "effect": 0.009229315232194559,
+      "n": 10538,
+      "G": 15,
+      "SE": 0.001644644165280053,
+      "p_rad": 0.0002,
+      "ci_wcb": [
+       0.005333713653566304,
+       0.014209685210239263
+      ],
+      "MDE80": 0.004955052143686209,
+      "effect_over_mde": 1.8626070855691539
+     },
+     "gross_ci_position": "above_zero",
+     "fee_over_gross": 0.541752001552459,
+     "mean_gap_at_trigger": 0.17656295791249718,
+     "gross_over_gap": 0.052272092296780134,
+     "mean_abs_price_move": 0.031013276084616948,
+     "median_abs_price_move": 0.02000000000000013,
+     "share_moves_below_fee": 0.13247295501992787,
+     "mean_price_paid": 0.37754184528358997,
+     "fee_over_mean_price_paid": 0.013243565084141224,
+     "net_per_dollar_staked": 0.011202242307783692
+    },
+    "event_5min": {
+     "n_trades": 10538,
+     "hit_rate": 0.5643385841715696,
+     "net": {
+      "effect": 0.01207398506910269,
+      "n": 10538,
+      "G": 15,
+      "SE": 0.004400331490665267,
+      "p_rad": 0.04,
+      "ci_wcb": [
+       0.0007801350077203684,
+       0.023653188799006464
+      ],
+      "MDE80": 0.013257501194514049,
+      "effect_over_mde": 0.9107285673184704
+     },
+     "net_upper_bound": 0.023653188799006464,
+     "net_lower_bound": 0.0007801350077203684,
+     "net_ci_position": "above_zero",
+     "gross": {
+      "effect": 0.017073985069102685,
+      "n": 10538,
+      "G": 15,
+      "SE": 0.004400331490665266,
+      "p_rad": 0.0043,
+      "ci_wcb": [
+       0.005779928852678947,
+       0.02864840509999956
+      ],
+      "MDE80": 0.013257501194514045,
+      "effect_over_mde": 1.2878735455945425
+     },
+     "gross_ci_position": "above_zero",
+     "fee_over_gross": 0.2928431751441594,
+     "mean_gap_at_trigger": 0.17656295791249718,
+     "gross_over_gap": 0.09670196552531919,
+     "mean_abs_price_move": 0.06240377610808978,
+     "median_abs_price_move": 0.04000001401710976,
+     "share_moves_below_fee": 0.06187132283165686,
+     "mean_price_paid": 0.37754184528358997,
+     "fee_over_mean_price_paid": 0.013243565084141224,
+     "net_per_dollar_staked": 0.03198052141752216
+    },
+    "event_10min": {
+     "n_trades": 10538,
+     "hit_rate": 0.5477320174606187,
+     "net": {
+      "effect": 0.016442469064850977,
+      "n": 10538,
+      "G": 15,
+      "SE": 0.008509100439606088,
+      "p_rad": 0.1458,
+      "ci_wcb": [
+       -0.005711097584974353,
+       0.033787113016533823
+      ],
+      "MDE80": 0.025636570672375087,
+      "effect_over_mde": 0.6413677271807927
+     },
+     "net_upper_bound": 0.033787113016533823,
+     "net_lower_bound": -0.005711097584974353,
+     "net_ci_position": "straddles_zero",
+     "gross": {
+      "effect": 0.021442469064850984,
+      "n": 10538,
+      "G": 15,
+      "SE": 0.008509100439606088,
+      "p_rad": 0.0622,
+      "ci_wcb": [
+       -0.0007110975832458431,
+       0.03878965513661634
+      ],
+      "MDE80": 0.025636570672375087,
+      "effect_over_mde": 0.836401613104849
+     },
+     "gross_ci_position": "straddles_zero",
+     "fee_over_gross": 0.23318210159837055,
+     "mean_gap_at_trigger": 0.17656295791249718,
+     "gross_over_gap": 0.12144375761691563,
+     "mean_abs_price_move": 0.08755807272279362,
+     "median_abs_price_move": 0.06000002931001358,
+     "share_moves_below_fee": 0.042038337445435565,
+     "mean_price_paid": 0.37754184528358997,
+     "fee_over_mean_price_paid": 0.013243565084141224,
+     "net_per_dollar_staked": 0.04355138184086654
+    },
+    "event_to_next_event": {
+     "n_trades": 10538,
+     "hit_rate": 0.5635794268362118,
+     "net": {
+      "effect": 0.0028170016964508874,
+      "n": 10538,
+      "G": 15,
+      "SE": 0.00188562324777115,
+      "p_rad": 0.1218,
+      "ci_wcb": [
+       -0.0005083900405090066,
+       0.009413320269355582
+      ],
+      "MDE80": 0.005681083916691478,
+      "effect_over_mde": 0.49585637842354546
+     },
+     "net_upper_bound": 0.009413320269355582,
+     "net_lower_bound": -0.0005083900405090066,
+     "net_ci_position": "straddles_zero",
+     "gross": {
+      "effect": 0.007817001696450887,
+      "n": 10538,
+      "G": 15,
+      "SE": 0.00188562324777115,
+      "p_rad": 0.0002,
+      "ci_wcb": [
+       0.004491608707167813,
+       0.01441332026935558
+      ],
+      "MDE80": 0.005681083916691478,
+      "effect_over_mde": 1.3759701161047653
+     },
+     "gross_ci_position": "above_zero",
+     "fee_over_gross": 0.6396314334011369,
+     "mean_gap_at_trigger": 0.17656295791249718,
+     "gross_over_gap": 0.044273169122624884,
+     "mean_abs_price_move": 0.021394649149630938,
+     "median_abs_price_move": 0.01000000049736774,
+     "share_moves_below_fee": 0.23941924463845132,
+     "mean_price_paid": 0.37754184528358997,
+     "fee_over_mean_price_paid": 0.013243565084141224,
+     "net_per_dollar_staked": 0.0074614290618167135
+    },
+    "diff_1min": {
+     "n_trades": 24810,
+     "hit_rate": 0.516968964127368,
+     "net": {
+      "effect": 0.00012375327344468635,
+      "n": 24810,
+      "G": 15,
+      "SE": 0.0017133118050441875,
+      "p_rad": 0.9441,
+      "ci_wcb": [
+       -0.004255445578411717,
+       0.005121986615727976
+      ],
+      "MDE80": 0.00516193685637858,
+      "effect_over_mde": 0.023974193580412563
+     },
+     "net_upper_bound": 0.005121986615727976,
+     "net_lower_bound": -0.004255445578411717,
+     "net_ci_position": "straddles_zero",
+     "gross": {
+      "effect": 0.005123753273444688,
+      "n": 24810,
+      "G": 15,
+      "SE": 0.001713311805044188,
+      "p_rad": 0.0207,
+      "ci_wcb": [
+       0.0007445544215882834,
+       0.010125014648918558
+      ],
+      "MDE80": 0.005161936856378581,
+      "effect_over_mde": 0.9926028574164542
+     },
+     "gross_ci_position": "above_zero",
+     "fee_over_gross": 0.9758471443021907,
+     "mean_gap_at_trigger": 0.17813871172692672,
+     "gross_over_gap": 0.0287627165582011,
+     "mean_abs_price_move": 0.027562308754814024,
+     "median_abs_price_move": 0.010000095237263584,
+     "share_moves_below_fee": 0.21261588069326884,
+     "mean_price_paid": 0.4001837052405885,
+     "fee_over_mean_price_paid": 0.012494261846553759,
+     "net_per_dollar_staked": 0.00030924116055721637
+    },
+    "diff_5min": {
+     "n_trades": 24810,
+     "hit_rate": 0.520596533655784,
+     "net": {
+      "effect": 0.002742723101676667,
+      "n": 24810,
+      "G": 15,
+      "SE": 0.005525610387577883,
+      "p_rad": 0.6487,
+      "ci_wcb": [
+       -0.012732413286156086,
+       0.013332554297212725
+      ],
+      "MDE80": 0.016647788119857718,
+      "effect_over_mde": 0.1647500005364141
+     },
+     "net_upper_bound": 0.013332554297212725,
+     "net_lower_bound": -0.012732413286156086,
+     "net_ci_position": "straddles_zero",
+     "gross": {
+      "effect": 0.007742723101676667,
+      "n": 24810,
+      "G": 15,
+      "SE": 0.005525610387577883,
+      "p_rad": 0.2703,
+      "ci_wcb": [
+       -0.007733023521842817,
+       0.018332554297212724
+      ],
+      "MDE80": 0.016647788119857718,
+      "effect_over_mde": 0.46509019972695576
+     },
+     "gross_ci_position": "straddles_zero",
+     "fee_over_gross": 0.6457676368301564,
+     "mean_gap_at_trigger": 0.17813871172692672,
+     "gross_over_gap": 0.04346457334633519,
+     "mean_abs_price_move": 0.0676052984123084,
+     "median_abs_price_move": 0.04000000198049958,
+     "share_moves_below_fee": 0.07634018540910922,
+     "mean_price_paid": 0.4001837052405885,
+     "fee_over_mean_price_paid": 0.012494261846553759,
+     "net_per_dollar_staked": 0.006853660120988072
+    },
+    "diff_10min": {
+     "n_trades": 24810,
+     "hit_rate": 0.5303506650544135,
+     "net": {
+      "effect": 0.011116525245698802,
+      "n": 24810,
+      "G": 15,
+      "SE": 0.010390065248575817,
+      "p_rad": 0.3633,
+      "ci_wcb": [
+       -0.017742626980643408,
+       0.03145021022911841
+      ],
+      "MDE80": 0.03130361945146263,
+      "effect_over_mde": 0.35511948587719605
+     },
+     "net_upper_bound": 0.03145021022911841,
+     "net_lower_bound": -0.017742626980643408,
+     "net_ci_position": "straddles_zero",
+     "gross": {
+      "effect": 0.0161165252456988,
+      "n": 24810,
+      "G": 15,
+      "SE": 0.010390065248575817,
+      "p_rad": 0.2338,
+      "ci_wcb": [
+       -0.012745802690253053,
+       0.03645021022911841
+      ],
+      "MDE80": 0.03130361945146263,
+      "effect_over_mde": 0.514845424526325
+     },
+     "gross_ci_position": "straddles_zero",
+     "fee_over_gross": 0.31024057132503835,
+     "mean_gap_at_trigger": 0.17813871172692672,
+     "gross_over_gap": 0.09047177387475568,
+     "mean_abs_price_move": 0.09500690452165454,
+     "median_abs_price_move": 0.06999982329970134,
+     "share_moves_below_fee": 0.048045143087464735,
+     "mean_price_paid": 0.4001837052405885,
+     "fee_over_mean_price_paid": 0.012494261846553759,
+     "net_per_dollar_staked": 0.027778555448717226
+    },
+    "diff_to_next_event": {
+     "n_trades": 24810,
+     "hit_rate": 0.5302700523982266,
+     "net": {
+      "effect": 0.002213643421946944,
+      "n": 24810,
+      "G": 15,
+      "SE": 0.0023581847094030256,
+      "p_rad": 0.3543,
+      "ci_wcb": [
+       -0.002015849426749343,
+       0.01144726381976566
+      ],
+      "MDE80": 0.0071048366851718175,
+      "effect_over_mde": 0.3115685159332288
+     },
+     "net_upper_bound": 0.01144726381976566,
+     "net_lower_bound": -0.002015849426749343,
+     "net_ci_position": "straddles_zero",
+     "gross": {
+      "effect": 0.007213643421946947,
+      "n": 24810,
+      "G": 15,
+      "SE": 0.002358184709403026,
+      "p_rad": 0.0002,
+      "ci_wcb": [
+       0.0029844988427242805,
+       0.01645385698280292
+      ],
+      "MDE80": 0.007104836685171819,
+      "effect_over_mde": 1.0153144599371597
+     },
+     "gross_ci_position": "above_zero",
+     "fee_over_gross": 0.6931310168157038,
+     "mean_gap_at_trigger": 0.17813871172692672,
+     "gross_over_gap": 0.040494530088467914,
+     "mean_abs_price_move": 0.02175283622920787,
+     "median_abs_price_move": 0.010000000000000009,
+     "share_moves_below_fee": 0.2411527609834744,
+     "mean_price_paid": 0.4001837052405885,
+     "fee_over_mean_price_paid": 0.012494261846553759,
+     "net_per_dollar_staked": 0.005531568109741279
+    }
+   },
+   "both": {
+    "event_1min": {
+     "n_trades": 10538,
+     "hit_rate": 0.5585500094894666,
+     "net": {
+      "effect": 0.0030446415524515978,
+      "n": 10538,
+      "G": 15,
+      "SE": 0.001473213635970571,
+      "p_rad": 0.0799,
+      "ci_wcb": [
+       -0.0005483415660724737,
+       0.0072553203646762475
+      ],
+      "MDE80": 0.004438559135848514,
+      "effect_over_mde": 0.6859526840278444
+     },
+     "net_upper_bound": 0.0072553203646762475,
+     "net_lower_bound": -0.0005483415660724737,
+     "net_ci_position": "straddles_zero",
+     "gross": {
+      "effect": 0.0080446415524516,
+      "n": 10538,
+      "G": 15,
+      "SE": 0.001473213635970571,
+      "p_rad": 0.0002,
+      "ci_wcb": [
+       0.004451982387229772,
+       0.01225532036467625
+      ],
+      "MDE80": 0.004438559135848514,
+      "effect_over_mde": 1.8124443780591235
+     },
+     "gross_ci_position": "above_zero",
+     "fee_over_gross": 0.621531732321405,
+     "mean_gap_at_trigger": 0.17656295791249718,
+     "gross_over_gap": 0.04556245345888713,
+     "mean_abs_price_move": 0.030411453994096237,
+     "median_abs_price_move": 0.020000000000000018,
+     "share_moves_below_fee": 0.13275763902068705,
+     "mean_price_paid": 0.3788560984945906,
+     "fee_over_mean_price_paid": 0.013197623107738863,
+     "net_per_dollar_staked": 0.008036406341483424
+    },
+    "event_5min": {
+     "n_trades": 10538,
+     "hit_rate": 0.5569368001518314,
+     "net": {
+      "effect": 0.010824744855288398,
+      "n": 10538,
+      "G": 15,
+      "SE": 0.004337497827236041,
+      "p_rad": 0.0554,
+      "ci_wcb": [
+       -0.00033375246917500835,
+       0.02204097531777506
+      ],
+      "MDE80": 0.01306819332765543,
+      "effect_over_mde": 0.8283275724411456
+     },
+     "net_upper_bound": 0.02204097531777506,
+     "net_lower_bound": -0.00033375246917500835,
+     "net_ci_position": "straddles_zero",
+     "gross": {
+      "effect": 0.0158247448552884,
+      "n": 10538,
+      "G": 15,
+      "SE": 0.004337497827236041,
+      "p_rad": 0.0067,
+      "ci_wcb": [
+       0.00466742988519074,
+       0.02704139257658532
+      ],
+      "MDE80": 0.01306819332765543,
+      "effect_over_mde": 1.210935931120597
+     },
+     "gross_ci_position": "above_zero",
+     "fee_over_gross": 0.31596086039447724,
+     "mean_gap_at_trigger": 0.17656295791249718,
+     "gross_over_gap": 0.08962664107117521,
+     "mean_abs_price_move": 0.0619148975189378,
+     "median_abs_price_move": 0.04000001361994909,
+     "share_moves_below_fee": 0.06263048016701461,
+     "mean_price_paid": 0.3788560984945906,
+     "fee_over_mean_price_paid": 0.013197623107738863,
+     "net_per_dollar_staked": 0.028572180567506305
+    },
+    "event_10min": {
+     "n_trades": 10538,
+     "hit_rate": 0.5405200227747201,
+     "net": {
+      "effect": 0.01511718030148801,
+      "n": 10538,
+      "G": 15,
+      "SE": 0.008495941031542971,
+      "p_rad": 0.1795,
+      "ci_wcb": [
+       -0.006901388269077921,
+       0.032500181271541445
+      ],
+      "MDE80": 0.025596923462048782,
+      "effect_over_mde": 0.5905858305159783
+     },
+     "net_upper_bound": 0.032500181271541445,
+     "net_lower_bound": -0.006901388269077921,
+     "net_ci_position": "straddles_zero",
+     "gross": {
+      "effect": 0.020117180301488017,
+      "n": 10538,
+      "G": 15,
+      "SE": 0.008495941031542971,
+      "p_rad": 0.0847,
+      "ci_wcb": [
+       -0.0018936801943722577,
+       0.03750673418146636
+      ],
+      "MDE80": 0.025596923462048782,
+      "effect_over_mde": 0.7859218054589532
+     },
+     "gross_ci_position": "straddles_zero",
+     "fee_over_gross": 0.24854377825654636,
+     "mean_gap_at_trigger": 0.17656295791249718,
+     "gross_over_gap": 0.11393771683105744,
+     "mean_abs_price_move": 0.08708567977225465,
+     "median_abs_price_move": 0.060000017822785634,
+     "share_moves_below_fee": 0.040330233440880624,
+     "mean_price_paid": 0.3788560984945906,
+     "fee_over_mean_price_paid": 0.013197623107738863,
+     "net_per_dollar_staked": 0.039902169614154596
+    },
+    "event_to_next_event": {
+     "n_trades": 10538,
+     "hit_rate": 0.5448851774530271,
+     "net": {
+      "effect": 0.0013842921432417152,
+      "n": 10538,
+      "G": 15,
+      "SE": 0.001692737033893704,
+      "p_rad": 0.4219,
+      "ci_wcb": [
+       -0.0015716526298814315,
+       0.007104715627620422
+      ],
+      "MDE80": 0.005099948332631441,
+      "effect_over_mde": 0.27143258185273744
+     },
+     "net_upper_bound": 0.007104715627620422,
+     "net_lower_bound": -0.0015716526298814315,
+     "net_ci_position": "straddles_zero",
+     "gross": {
+      "effect": 0.006384292143241716,
+      "n": 10538,
+      "G": 15,
+      "SE": 0.001692737033893704,
+      "p_rad": 0.0002,
+      "ci_wcb": [
+       0.003428347370118568,
+       0.012104715627626867
+      ],
+      "MDE80": 0.005099948332631441,
+      "effect_over_mde": 1.2518346710284391
+     },
+     "gross_ci_position": "above_zero",
+     "fee_over_gross": 0.7831721806924046,
+     "mean_gap_at_trigger": 0.17656295791249718,
+     "gross_over_gap": 0.036158728981000116,
+     "mean_abs_price_move": 0.02002659746703526,
+     "median_abs_price_move": 0.010000000000000009,
+     "share_moves_below_fee": 0.25042702600113875,
+     "mean_price_paid": 0.3788560984945906,
+     "fee_over_mean_price_paid": 0.013197623107738863,
+     "net_per_dollar_staked": 0.003653873195501642
+    },
+    "diff_1min": {
+     "n_trades": 24810,
+     "hit_rate": 0.5047158403869407,
+     "net": {
+      "effect": -0.0008142387224559273,
+      "n": 24810,
+      "G": 15,
+      "SE": 0.0016173048533735363,
+      "p_rad": 0.644,
+      "ci_wcb": [
+       -0.005123271439314018,
+       0.003654544923034863
+      ],
+      "MDE80": 0.004872683131027338,
+      "effect_over_mde": -0.16710274412698292
+     },
+     "net_upper_bound": 0.003654544923034863,
+     "net_lower_bound": -0.005123271439314018,
+     "net_ci_position": "straddles_zero",
+     "gross": {
+      "effect": 0.004185761277544074,
+      "n": 24810,
+      "G": 15,
+      "SE": 0.0016173048533735365,
+      "p_rad": 0.0562,
+      "ci_wcb": [
+       -0.00012327060114191354,
+       0.008653434435557415
+      ],
+      "MDE80": 0.004872683131027338,
+      "effect_over_mde": 0.8590259544871254
+     },
+     "gross_ci_position": "straddles_zero",
+     "fee_over_gross": 1.194525838543202,
+     "mean_gap_at_trigger": 0.17813871172692672,
+     "gross_over_gap": 0.023497201910612962,
+     "mean_abs_price_move": 0.027482036164036536,
+     "median_abs_price_move": 0.010000108800091362,
+     "share_moves_below_fee": 0.2124143490528013,
+     "mean_price_paid": 0.4011953051260888,
+     "fee_over_mean_price_paid": 0.012462758003682486,
+     "net_per_dollar_staked": -0.0020295320310391623
+    },
+    "diff_5min": {
+     "n_trades": 24810,
+     "hit_rate": 0.5161628375654977,
+     "net": {
+      "effect": 0.0017982231105213924,
+      "n": 24810,
+      "G": 15,
+      "SE": 0.005588645134594614,
+      "p_rad": 0.7674,
+      "ci_wcb": [
+       -0.013693277432533346,
+       0.01259789278071646
+      ],
+      "MDE80": 0.016837701819687603,
+      "effect_over_mde": 0.10679741984852156
+     },
+     "net_upper_bound": 0.01259789278071646,
+     "net_lower_bound": -0.013693277432533346,
+     "net_ci_position": "straddles_zero",
+     "gross": {
+      "effect": 0.0067982231105213915,
+      "n": 24810,
+      "G": 15,
+      "SE": 0.005588645134594614,
+      "p_rad": 0.3134,
+      "ci_wcb": [
+       -0.008695316991465456,
+       0.017597892780716457
+      ],
+      "MDE80": 0.016837701819687603,
+      "effect_over_mde": 0.4037500594393779
+     },
+     "gross_ci_position": "straddles_zero",
+     "fee_over_gross": 0.7354863055702984,
+     "mean_gap_at_trigger": 0.17813871172692672,
+     "gross_over_gap": 0.03816252539730139,
+     "mean_abs_price_move": 0.06744376945976312,
+     "median_abs_price_move": 0.0400000020204922,
+     "share_moves_below_fee": 0.07484885126964934,
+     "mean_price_paid": 0.4011953051260888,
+     "fee_over_mean_price_paid": 0.012462758003682486,
+     "net_per_dollar_staked": 0.004482163892611457
+    },
+    "diff_10min": {
+     "n_trades": 24810,
+     "hit_rate": 0.5263200322450625,
+     "net": {
+      "effect": 0.010151286755170456,
+      "n": 24810,
+      "G": 15,
+      "SE": 0.0104493681809081,
+      "p_rad": 0.3998,
+      "ci_wcb": [
+       -0.018710466674689022,
+       0.03070575095122149
+      ],
+      "MDE80": 0.031482289785254816,
+      "effect_over_mde": 0.32244435917507364
+     },
+     "net_upper_bound": 0.03070575095122149,
+     "net_lower_bound": -0.018710466674689022,
+     "net_ci_position": "straddles_zero",
+     "gross": {
+      "effect": 0.015151286755170457,
+      "n": 24810,
+      "G": 15,
+      "SE": 0.0104493681809081,
+      "p_rad": 0.2587,
+      "ci_wcb": [
+       -0.013708831750434454,
+       0.03570878252698091
+      ],
+      "MDE80": 0.031482289785254816,
+      "effect_over_mde": 0.4812638108129854
+     },
+     "gross_ci_position": "straddles_zero",
+     "fee_over_gross": 0.33000497454737454,
+     "mean_gap_at_trigger": 0.17813871172692672,
+     "gross_over_gap": 0.08505330822419016,
+     "mean_abs_price_move": 0.09478467408039214,
+     "median_abs_price_move": 0.06999983205156018,
+     "share_moves_below_fee": 0.04683595324465941,
+     "mean_price_paid": 0.4011953051260888,
+     "fee_over_mean_price_paid": 0.012462758003682486,
+     "net_per_dollar_staked": 0.02530260605113533
+    },
+    "diff_to_next_event": {
+     "n_trades": 24810,
+     "hit_rate": 0.5147118097541314,
+     "net": {
+      "effect": 0.0010325846800247197,
+      "n": 24810,
+      "G": 15,
+      "SE": 0.002110461913115847,
+      "p_rad": 0.6244,
+      "ci_wcb": [
+       -0.002754586492651573,
+       0.009147073606695722
+      ],
+      "MDE80": 0.006358487171583442,
+      "effect_over_mde": 0.1623947099617372
+     },
+     "net_upper_bound": 0.009147073606695722,
+     "net_lower_bound": -0.002754586492651573,
+     "net_ci_position": "straddles_zero",
+     "gross": {
+      "effect": 0.006032584680024722,
+      "n": 24810,
+      "G": 15,
+      "SE": 0.002110461913115847,
+      "p_rad": 0.0002,
+      "ci_wcb": [
+       0.002246476076525874,
+       0.014146803387822485
+      ],
+      "MDE80": 0.006358487171583442,
+      "effect_over_mde": 0.9487452781197384
+     },
+     "gross_ci_position": "above_zero",
+     "fee_over_gross": 0.8288321283837344,
+     "mean_gap_at_trigger": 0.17813871172692672,
+     "gross_over_gap": 0.03386453523517236,
+     "mean_abs_price_move": 0.02142970449780397,
+     "median_abs_price_move": 0.010000000000000009,
+     "share_moves_below_fee": 0.2426037887948408,
+     "mean_price_paid": 0.4011953051260888,
+     "fee_over_mean_price_paid": 0.012462758003682486,
+     "net_per_dollar_staked": 0.0025737705970916
+    }
+   }
+  }
+ },
+ "summary": {
+  "v1": {
+   "as_specified": {
+    "eps_p90": 0.19003508499354105,
+    "n_specs": 8,
+    "n_ci_above_zero": 0,
+    "n_ci_below_zero": 2,
+    "n_ci_straddles_zero": 6,
+    "specs_ci_above_zero": [],
+    "specs_ci_below_zero": [
+     "diff_1min",
+     "diff_to_next_event"
+    ],
+    "n_net_point_positive": 2,
+    "n_gross_point_positive": 5,
+    "n_gross_positive_net_not": 3,
+    "largest_upper_bound": {
+     "value": 0.009461706170269174,
+     "spec": "event_10min"
+    },
+    "largest_upper_bound_short_holds": {
+     "value": 0.004022077700000031,
+     "spec": "event_to_next_event"
+    },
+    "upper_bound_range": [
+     -0.0008628081956595263,
+     0.009461706170269174
+    ],
+    "MDE80_range": [
+     0.0037792195296503903,
+     0.026816779405868175
+    ],
+    "MDE80_range_short_holds": [
+     0.0037792195296503903,
+     0.004573185425958217
+    ],
+    "net_range": [
+     -0.0123789256211054,
+     0.0007547006312784981
+    ],
+    "net_median": -0.003419943395114232,
+    "gross_range": [
+     -0.0073789256211053995,
+     0.005754700631278499
+    ],
+    "gross_median": 0.001580056604885769,
+    "fee_over_median_positive_gross": 2.3176962575448594,
+    "gross_median_short_holds": 0.003610003911096616,
+    "mean_gap_at_trigger": {
+     "event": 0.2555441127027829,
+     "diff": 0.2622137509433685
+    },
+    "median_abs_price_move_by_hold": {
+     "1min": 0.015000004072271568,
+     "5min": 0.039999941199990535,
+     "10min": 0.055000030458270156,
+     "to_next_event": 0.01000000441659632
+    }
+   },
+   "next_trade_entry": {
+    "eps_p90": 0.19003508499354105,
+    "n_specs": 8,
+    "n_ci_above_zero": 0,
+    "n_ci_below_zero": 3,
+    "n_ci_straddles_zero": 5,
+    "specs_ci_above_zero": [],
+    "specs_ci_below_zero": [
+     "diff_1min",
+     "diff_5min",
+     "diff_to_next_event"
+    ],
+    "n_net_point_positive": 0,
+    "n_gross_point_positive": 4,
+    "n_gross_positive_net_not": 4,
+    "largest_upper_bound": {
+     "value": 0.007413799376754238,
+     "spec": "event_10min"
+    },
+    "largest_upper_bound_short_holds": {
+     "value": 0.0014552245709969775,
+     "spec": "event_to_next_event"
+    },
+    "upper_bound_range": [
+     -0.0019927724631886756,
+     0.007413799376754238
+    ],
+    "MDE80_range": [
+     0.003706402299700828,
+     0.027009017529636477
+    ],
+    "MDE80_range_short_holds": [
+     0.003706402299700828,
+     0.004496128066726991
+    ],
+    "net_range": [
+     -0.01332827389298622,
+     -0.0015420599498716994
+    ],
+    "net_median": -0.0048189433516070985,
+    "gross_range": [
+     -0.008328273892986217,
+     0.0034579400501283017
+    ],
+    "gross_median": 0.00018105664839290276,
+    "fee_over_median_positive_gross": 2.4218893501623495,
+    "gross_median_short_holds": 0.0020645038963752944,
+    "mean_gap_at_trigger": {
+     "event": 0.25548512347135266,
+     "diff": 0.26210317303517716
+    },
+    "median_abs_price_move_by_hold": {
+     "1min": 0.015000004286046642,
+     "5min": 0.03999993706864077,
+     "10min": 0.05499998918435775,
+     "to_next_event": 0.010000000054041447
+    }
+   },
+   "events_5s_late": {
+    "eps_p90": 0.18887549190326708,
+    "n_specs": 8,
+    "n_ci_above_zero": 0,
+    "n_ci_below_zero": 5,
+    "n_ci_straddles_zero": 3,
+    "specs_ci_above_zero": [],
+    "specs_ci_below_zero": [
+     "event_1min",
+     "event_to_next_event",
+     "diff_1min",
+     "diff_5min",
+     "diff_to_next_event"
+    ],
+    "n_net_point_positive": 0,
+    "n_gross_point_positive": 3,
+    "n_gross_positive_net_not": 3,
+    "largest_upper_bound": {
+     "value": 0.005557897678914461,
+     "spec": "event_5min"
+    },
+    "largest_upper_bound_short_holds": {
+     "value": -0.0007105644087741457,
+     "spec": "event_1min"
+    },
+    "upper_bound_range": [
+     -0.0028713071628593085,
+     0.005557897678914461
+    ],
+    "MDE80_range": [
+     0.0036778485297659386,
+     0.028044936659240852
+    ],
+    "MDE80_range_short_holds": [
+     0.0036778485297659386,
+     0.0047784774295440745
+    ],
+    "net_range": [
+     -0.014220779342927295,
+     -0.0037083301892772823
+    ],
+    "net_median": -0.006153488120745818,
+    "gross_range": [
+     -0.009220779342927293,
+     0.001291669810722719
+    ],
+    "gross_median": -0.0011534881207458172,
+    "fee_over_median_positive_gross": 10.665907004968997,
+    "gross_median_short_holds": 0.0004061391373573478,
+    "mean_gap_at_trigger": {
+     "event": 0.2544057192392464,
+     "diff": 0.26150860415992394
+    },
+    "median_abs_price_move_by_hold": {
+     "1min": 0.015000002516250055,
+     "5min": 0.03999992577990001,
+     "10min": 0.05500003023605676,
+     "to_next_event": 0.010000000020472688
+    }
+   },
+   "both": {
+    "eps_p90": 0.18887549190326708,
+    "n_specs": 8,
+    "n_ci_above_zero": 0,
+    "n_ci_below_zero": 5,
+    "n_ci_straddles_zero": 3,
+    "specs_ci_above_zero": [],
+    "specs_ci_below_zero": [
+     "event_1min",
+     "event_to_next_event",
+     "diff_1min",
+     "diff_5min",
+     "diff_to_next_event"
+    ],
+    "n_net_point_positive": 0,
+    "n_gross_point_positive": 1,
+    "n_gross_positive_net_not": 1,
+    "largest_upper_bound": {
+     "value": 0.004712102077787075,
+     "spec": "event_5min"
+    },
+    "largest_upper_bound_short_holds": {
+     "value": -0.001622399532088701,
+     "spec": "event_1min"
+    },
+    "upper_bound_range": [
+     -0.003476742110386404,
+     0.004712102077787075
+    ],
+    "MDE80_range": [
+     0.00367198510539159,
+     0.02806114641828294
+    ],
+    "MDE80_range_short_holds": [
+     0.00367198510539159,
+     0.004812436691397461
+    ],
+    "net_range": [
+     -0.014925299349986158,
+     -0.004599590656531515
+    ],
+    "net_median": -0.0069075116953811015,
+    "gross_range": [
+     -0.009925299349986158,
+     0.0004004093434684862
+    ],
+    "gross_median": -0.0019075116953811003,
+    "fee_over_median_positive_gross": 12.487221094014057,
+    "gross_median_short_holds": -0.0003793685650077531,
+    "mean_gap_at_trigger": {
+     "event": 0.2543448952295349,
+     "diff": 0.261397167317284
+    },
+    "median_abs_price_move_by_hold": {
+     "1min": 0.015000002772000004,
+     "5min": 0.03999992655393464,
+     "10min": 0.05499996653068434,
+     "to_next_event": 0.010000000000000009
+    }
+   }
+  },
+  "stern2": {
+   "as_specified": {
+    "eps_p90": 0.1334002777202628,
+    "n_specs": 8,
+    "n_ci_above_zero": 5,
+    "n_ci_below_zero": 0,
+    "n_ci_straddles_zero": 3,
+    "specs_ci_above_zero": [
+     "event_1min",
+     "event_5min",
+     "event_10min",
+     "event_to_next_event",
+     "diff_to_next_event"
+    ],
+    "specs_ci_below_zero": [],
+    "n_net_point_positive": 8,
+    "n_gross_point_positive": 8,
+    "n_gross_positive_net_not": 0,
+    "largest_upper_bound": {
+     "value": 0.040846579002680516,
+     "spec": "event_10min"
+    },
+    "largest_upper_bound_short_holds": {
+     "value": 0.027870959571729827,
+     "spec": "event_to_next_event"
+    },
+    "upper_bound_range": [
+     0.011474924720095758,
+     0.040846579002680516
+    ],
+    "MDE80_range": [
+     0.006731887421534884,
+     0.030738104935407157
+    ],
+    "MDE80_range_short_holds": [
+     0.006731887421534884,
+     0.012566754100627905
+    ],
+    "net_range": [
+     0.003290207720535536,
+     0.024815523385646285
+    ],
+    "net_median": 0.012314068201905344,
+    "gross_range": [
+     0.008290207720535538,
+     0.029815523385646282
+    ],
+    "gross_median": 0.017314068201905345,
+    "fee_over_median_positive_gross": 0.2887825057458056,
+    "gross_median_short_holds": 0.01402544068454548,
+    "mean_gap_at_trigger": {
+     "event": 0.17846238302934542,
+     "diff": 0.17955295443378635
+    },
+    "median_abs_price_move_by_hold": {
+     "1min": 0.015000096551576553,
+     "5min": 0.04000006004129693,
+     "10min": 0.06500006047871795,
+     "to_next_event": 0.01000001123456834
+    }
+   },
+   "next_trade_entry": {
+    "eps_p90": 0.1334002777202628,
+    "n_specs": 8,
+    "n_ci_above_zero": 4,
+    "n_ci_below_zero": 0,
+    "n_ci_straddles_zero": 4,
+    "specs_ci_above_zero": [
+     "event_1min",
+     "event_5min",
+     "event_10min",
+     "event_to_next_event"
+    ],
+    "specs_ci_below_zero": [],
+    "n_net_point_positive": 8,
+    "n_gross_point_positive": 8,
+    "n_gross_positive_net_not": 0,
+    "largest_upper_bound": {
+     "value": 0.03653966150113692,
+     "spec": "event_10min"
+    },
+    "largest_upper_bound_short_holds": {
+     "value": 0.020811102536317717,
+     "spec": "event_to_next_event"
+    },
+    "upper_bound_range": [
+     0.0079509830868723,
+     0.03653966150113692
+    ],
+    "MDE80_range": [
+     0.00592273967727807,
+     0.03089583403255702
+    ],
+    "MDE80_range_short_holds": [
+     0.00592273967727807,
+     0.010124866176341889
+    ],
+    "net_range": [
+     0.0015390237823303895,
+     0.02101832330231346
+    ],
+    "net_median": 0.008610248703636518,
+    "gross_range": [
+     0.006539023782330389,
+     0.026018323302313462
+    ],
+    "gross_median": 0.01361024870363652,
+    "fee_over_median_positive_gross": 0.36737021555411037,
+    "gross_median_short_holds": 0.011241536048064972,
+    "mean_gap_at_trigger": {
+     "event": 0.17846238302934542,
+     "diff": 0.17955295443378635
+    },
+    "median_abs_price_move_by_hold": {
+     "1min": 0.015000093818812496,
+     "5min": 0.040000023513626276,
+     "10min": 0.06500004847279943,
+     "to_next_event": 0.010000000782561025
+    }
+   },
+   "events_5s_late": {
+    "eps_p90": 0.13287377165092212,
+    "n_specs": 8,
+    "n_ci_above_zero": 2,
+    "n_ci_below_zero": 0,
+    "n_ci_straddles_zero": 6,
+    "specs_ci_above_zero": [
+     "event_1min",
+     "event_5min"
+    ],
+    "specs_ci_below_zero": [],
+    "n_net_point_positive": 8,
+    "n_gross_point_positive": 8,
+    "n_gross_positive_net_not": 0,
+    "largest_upper_bound": {
+     "value": 0.033787113016533823,
+     "spec": "event_10min"
+    },
+    "largest_upper_bound_short_holds": {
+     "value": 0.01144726381976566,
+     "spec": "diff_to_next_event"
+    },
+    "upper_bound_range": [
+     0.005121986615727976,
+     0.033787113016533823
+    ],
+    "MDE80_range": [
+     0.004955052143686207,
+     0.03130361945146263
+    ],
+    "MDE80_range_short_holds": [
+     0.004955052143686207,
+     0.0071048366851718175
+    ],
+    "net_range": [
+     0.00012375327344468635,
+     0.016442469064850977
+    ],
+    "net_median": 0.003523158464322721,
+    "gross_range": [
+     0.005123753273444688,
+     0.021442469064850984
+    ],
+    "gross_median": 0.008523158464322722,
+    "fee_over_median_positive_gross": 0.5866369868552381,
+    "gross_median_short_holds": 0.007515322559198917,
+    "mean_gap_at_trigger": {
+     "event": 0.17656295791249718,
+     "diff": 0.17813871172692672
+    },
+    "median_abs_price_move_by_hold": {
+     "1min": 0.015000047618631857,
+     "5min": 0.04000000799880467,
+     "10min": 0.06499992630485746,
+     "to_next_event": 0.010000000248683874
+    }
+   },
+   "both": {
+    "eps_p90": 0.13287377165092212,
+    "n_specs": 8,
+    "n_ci_above_zero": 0,
+    "n_ci_below_zero": 0,
+    "n_ci_straddles_zero": 8,
+    "specs_ci_above_zero": [],
+    "specs_ci_below_zero": [],
+    "n_net_point_positive": 7,
+    "n_gross_point_positive": 8,
+    "n_gross_positive_net_not": 1,
+    "largest_upper_bound": {
+     "value": 0.032500181271541445,
+     "spec": "event_10min"
+    },
+    "largest_upper_bound_short_holds": {
+     "value": 0.009147073606695722,
+     "spec": "diff_to_next_event"
+    },
+    "upper_bound_range": [
+     0.003654544923034863,
+     0.032500181271541445
+    ],
+    "MDE80_range": [
+     0.004438559135848514,
+     0.031482289785254816
+    ],
+    "MDE80_range_short_holds": [
+     0.004438559135848514,
+     0.006358487171583442
+    ],
+    "net_range": [
+     -0.0008142387224559273,
+     0.01511718030148801
+    ],
+    "net_median": 0.002421432331486495,
+    "gross_range": [
+     0.004185761277544074,
+     0.020117180301488017
+    ],
+    "gross_median": 0.007421432331486496,
+    "fee_over_median_positive_gross": 0.6737243939807657,
+    "gross_median_short_holds": 0.006208438411633219,
+    "mean_gap_at_trigger": {
+     "event": 0.17656295791249718,
+     "diff": 0.17813871172692672
+    },
+    "median_abs_price_move_by_hold": {
+     "1min": 0.01500005440004569,
+     "5min": 0.040000007820220645,
+     "10min": 0.06499992493717291,
+     "to_next_event": 0.010000000000000009
+    }
+   }
+  }
+ },
+ "pooled": {
+  "v1": {
+   "as_specified": {
+    "all8_net": {
+     "effect": -0.005909975032486151,
+     "n": 139104,
+     "G": 15,
+     "SE": 0.003508819168734932,
+     "p_rad": 0.1187,
+     "ci_wcb": [
+      -0.014935546555662862,
+      0.001528439070096884
+     ],
+     "MDE80": 0.01057151590045419,
+     "effect_over_mde": -0.5590470740560716
+    },
+    "all8_net_ci_position": "straddles_zero",
+    "all8_gross": -0.0009099750324861511,
+    "short4_net": {
+     "effect": -0.002265932701367222,
+     "n": 69552,
+     "G": 15,
+     "SE": 0.0010731378195714832,
+     "p_rad": 0.0602,
+     "ci_wcb": [
+      -0.004656090241558048,
+      0.00012662972773520135
+     ],
+     "MDE80": 0.003233194125267186,
+     "effect_over_mde": -0.700834101998119
+    },
+    "short4_net_ci_position": "straddles_zero",
+    "short4_gross": 0.0027340672986327797
+   },
+   "next_trade_entry": {
+    "all8_net": {
+     "effect": -0.007222404708249645,
+     "n": 138956,
+     "G": 15,
+     "SE": 0.00358495030697481,
+     "p_rad": 0.0634,
+     "ci_wcb": [
+      -0.016481660656106675,
+      0.000391526542700017
+     ],
+     "MDE80": 0.010800886950861645,
+     "effect_over_mde": -0.6686862607772665
+    },
+    "all8_net_ci_position": "straddles_zero",
+    "all8_gross": -0.0022224047082496424,
+    "short4_net": {
+     "effect": -0.003607457462410165,
+     "n": 69478,
+     "G": 15,
+     "SE": 0.0010527502544324329,
+     "p_rad": 0.0112,
+     "ci_wcb": [
+      -0.006107511593669614,
+      -0.0013010809122269893
+     ],
+     "MDE80": 0.0031717696235546277,
+     "effect_over_mde": -1.1373642762765532
+    },
+    "short4_net_ci_position": "below_zero",
+    "short4_gross": 0.001392542537589837
+   },
+   "events_5s_late": {
+    "all8_net": {
+     "effect": -0.008455422802529401,
+     "n": 138448,
+     "G": 15,
+     "SE": 0.003696740003731811,
+     "p_rad": 0.0374,
+     "ci_wcb": [
+      -0.01802571260951388,
+      -0.0004816729731951094
+     ],
+     "MDE80": 0.011137691585111197,
+     "effect_over_mde": -0.7591719287534019
+    },
+    "all8_net_ci_position": "below_zero",
+    "all8_gross": -0.0034554228025293985,
+    "short4_net": {
+     "effect": -0.004769631747653423,
+     "n": 69224,
+     "G": 15,
+     "SE": 0.0010656966737670214,
+     "p_rad": 0.0033,
+     "ci_wcb": [
+      -0.007419562401996739,
+      -0.002485073413428434
+     ],
+     "MDE80": 0.0032107751326070923,
+     "effect_over_mde": -1.4855078760313456
+    },
+    "short4_net_ci_position": "below_zero",
+    "short4_gross": 0.00023036825234657875
+   },
+   "both": {
+    "all8_net": {
+     "effect": -0.009105672505101501,
+     "n": 138300,
+     "G": 15,
+     "SE": 0.003739421401020096,
+     "p_rad": 0.0265,
+     "ci_wcb": [
+      -0.01875788937853672,
+      -0.0010537227841970105
+     ],
+     "MDE80": 0.01126628386883649,
+     "effect_over_mde": -0.8082232447815888
+    },
+    "all8_net_ci_position": "below_zero",
+    "all8_gross": -0.004105672505101499,
+    "short4_net": {
+     "effect": -0.005461508628536586,
+     "n": 69150,
+     "G": 15,
+     "SE": 0.0010691294989901713,
+     "p_rad": 0.0017,
+     "ci_wcb": [
+      -0.008159360832230289,
+      -0.0031705480640324872
+     ],
+     "MDE80": 0.0032211176907968584,
+     "effect_over_mde": -1.69553215771681
+    },
+    "short4_net_ci_position": "below_zero",
+    "short4_gross": -0.00046150862853658336
+   }
+  },
+  "stern2": {
+   "as_specified": {
+    "all8_net": {
+     "effect": 0.010687092068158637,
+     "n": 142908,
+     "G": 15,
+     "SE": 0.00418561895390937,
+     "p_rad": 0.0686,
+     "ci_wcb": [
+      -0.0010618757315858695,
+      0.021087839365828937
+     ],
+     "MDE80": 0.01261060635975966,
+     "effect_over_mde": 0.8474685326996694
+    },
+    "all8_net_ci_position": "straddles_zero",
+    "all8_gross": 0.015687092068158638,
+    "short4_net": {
+     "effect": 0.007157155052103741,
+     "n": 71454,
+     "G": 15,
+     "SE": 0.002967702319336584,
+     "p_rad": 0.0025,
+     "ci_wcb": [
+      0.001906139291852524,
+      0.019052429929799407
+     ],
+     "MDE80": 0.008941216616755067,
+     "effect_over_mde": 0.8004676945967119
+    },
+    "short4_net_ci_position": "above_zero",
+    "short4_gross": 0.012157155052103743
+   },
+   "next_trade_entry": {
+    "all8_net": {
+     "effect": 0.008264874606528595,
+     "n": 142908,
+     "G": 15,
+     "SE": 0.00401820910768641,
+     "p_rad": 0.1223,
+     "ci_wcb": [
+      -0.0032810132204839017,
+      0.017319672844017343
+     ],
+     "MDE80": 0.012106227032660656,
+     "effect_over_mde": 0.682696151677256
+    },
+    "all8_net_ci_position": "straddles_zero",
+    "all8_gross": 0.013264874606528594,
+    "short4_net": {
+     "effect": 0.004708506569997586,
+     "n": 71454,
+     "G": 15,
+     "SE": 0.002448438163312652,
+     "p_rad": 0.0275,
+     "ci_wcb": [
+      0.00035227778144981655,
+      0.014159501701882602
+     ],
+     "MDE80": 0.00737675603387411,
+     "effect_over_mde": 0.6382895880487431
+    },
+    "short4_net_ci_position": "above_zero",
+    "short4_gross": 0.009708506569997586
+   },
+   "events_5s_late": {
+    "all8_net": {
+     "effect": 0.005492526062073676,
+     "n": 141392,
+     "G": 15,
+     "SE": 0.003982170473790979,
+     "p_rad": 0.2553,
+     "ci_wcb": [
+      -0.00592740937958833,
+      0.013485676894121624
+     ],
+     "MDE80": 0.011997648341957264,
+     "effect_over_mde": 0.45780022097044065
+    },
+    "all8_net_ci_position": "straddles_zero",
+    "all8_gross": 0.010492526062073676,
+    "short4_net": {
+     "effect": 0.0018706136104833658,
+     "n": 70696,
+     "G": 15,
+     "SE": 0.0017930463932065916,
+     "p_rad": 0.3007,
+     "ci_wcb": [
+      -0.0014860114996229391,
+      0.008560853634947968
+     ],
+     "MDE80": 0.005402164530145799,
+     "effect_over_mde": 0.34627112892336875
+    },
+    "short4_net_ci_position": "straddles_zero",
+    "short4_gross": 0.006870613610483368
+   },
+   "both": {
+    "all8_net": {
+     "effect": 0.004398640754515266,
+     "n": 141392,
+     "G": 15,
+     "SE": 0.00397133011394259,
+     "p_rad": 0.3263,
+     "ci_wcb": [
+      -0.0069026873541890655,
+      0.012311784668383034
+     ],
+     "MDE80": 0.011964988056262005,
+     "effect_over_mde": 0.36762600462548645
+    },
+    "all8_net_ci_position": "straddles_zero",
+    "all8_gross": 0.009398640754515268,
+    "short4_net": {
+     "effect": 0.0007368064175129833,
+     "n": 70696,
+     "G": 15,
+     "SE": 0.0016048199805182661,
+     "p_rad": 0.6494,
+     "ci_wcb": [
+      -0.0023203007430304926,
+      0.006467735344157338
+     ],
+     "MDE80": 0.004835068188347854,
+     "effect_over_mde": 0.15238800960214596
+    },
+    "short4_net_ci_position": "straddles_zero",
+    "short4_gross": 0.005736806417512985
+   }
+  }
+ },
+ "decomposition": {
+  "v1": {
+   "event_1min": {
+    "gross_as_specified": 0.005457554610143526,
+    "bounce": {
+     "effect": 0.002142054498189066,
+     "n": 9961,
+     "G": 15,
+     "SE": 0.0002648948735464257,
+     "p_rad": 0.0002,
+     "ci_wcb": [
+      0.0016170425574922873,
+      0.002871294575586985
+     ],
+     "MDE80": 0.000798086260072067,
+     "effect_over_mde": 2.6839886931465764
+    },
+    "timing": {
+     "effect": 0.004165884799420806,
+     "n": 19770,
+     "G": 15,
+     "SE": 0.0005762534028760707,
+     "p_rad": 0.0002,
+     "ci_wcb": [
+      0.003078997250148983,
+      0.005678380909140356
+     ],
+     "MDE80": 0.0017361601491112397,
+     "effect_over_mde": 2.399481868970078
+    },
+    "both": {
+     "effect": 0.0050571452666750396,
+     "n": 19763,
+     "G": 15,
+     "SE": 0.0006598240467239815,
+     "p_rad": 0.0002,
+     "ci_wcb": [
+      0.0037985822223046977,
+      0.006853504642636108
+     ],
+     "MDE80": 0.00198794525052697,
+     "effect_over_mde": 2.543905706323893
+    },
+    "share_removed": {
+     "bounce": 0.39249346112044364,
+     "timing": 0.7633244368600555,
+     "both": 0.9266320958613448
+    }
+   },
+   "event_5min": {
+    "gross_as_specified": 0.0021573146108871525,
+    "bounce": {
+     "effect": 0.0021672301603490253,
+     "n": 9961,
+     "G": 15,
+     "SE": 0.00021308132337763665,
+     "p_rad": 0.0002,
+     "ci_wcb": [
+      0.0017553486930211696,
+      0.0027349701258622128
+     ],
+     "MDE80": 0.0006419802474428044,
+     "effect_over_mde": 3.375851778900891
+    },
+    "timing": {
+     "effect": 0.004068036982019147,
+     "n": 19770,
+     "G": 15,
+     "SE": 0.0008158712469751078,
+     "p_rad": 0.0008,
+     "ci_wcb": [
+      0.00237469087064686,
+      0.006217027767611603
+     ],
+     "MDE80": 0.002458090726639068,
+     "effect_over_mde": 1.6549580281690206
+    },
+    "both": {
+     "effect": 0.004959019151698939,
+     "n": 19763,
+     "G": 15,
+     "SE": 0.0008631277319001178,
+     "p_rad": 0.0004,
+     "ci_wcb": [
+      0.003118813291729477,
+      0.007192309077125066
+     ],
+     "MDE80": 0.002600467024122769,
+     "effect_over_mde": 1.9069725190504174
+    },
+    "share_removed": {
+     "bounce": 1.0045962463758566,
+     "timing": 1.8856948177559731,
+     "both": 2.298700025797184
+    }
+   },
+   "event_10min": {
+    "gross_as_specified": -0.0035873958505082174,
+    "bounce": {
+     "effect": 0.0021331181984359355,
+     "n": 9961,
+     "G": 15,
+     "SE": 0.00023793199580431166,
+     "p_rad": 0.0002,
+     "ci_wcb": [
+      0.001669170003827199,
+      0.002774453923487637
+     ],
+     "MDE80": 0.0007168513838742354,
+     "effect_over_mde": 2.9756770321171206
+    },
+    "timing": {
+     "effect": 0.005569312430441696,
+     "n": 19770,
+     "G": 15,
+     "SE": 0.00107618277627687,
+     "p_rad": 0.0002,
+     "ci_wcb": [
+      0.0034129498418693626,
+      0.008389839389221138
+     ],
+     "MDE80": 0.003242368097101932,
+     "effect_over_mde": 1.7176681560059806
+    },
+    "both": {
+     "effect": 0.006337903499477937,
+     "n": 19763,
+     "G": 15,
+     "SE": 0.0011488918871330762,
+     "p_rad": 0.0002,
+     "ci_wcb": [
+      0.004024950105623106,
+      0.009325968493132025
+     ],
+     "MDE80": 0.0034614291214981815,
+     "effect_over_mde": 1.831007736115294
+    },
+    "share_removed": {
+     "bounce": null,
+     "timing": null,
+     "both": null
+    }
+   },
+   "event_to_next_event": {
+    "gross_as_specified": 0.005754700631278499,
+    "bounce": {
+     "effect": 0.0023008046434350037,
+     "n": 9961,
+     "G": 15,
+     "SE": 0.0002615175068551451,
+     "p_rad": 0.0002,
+     "ci_wcb": [
+      0.0017865925683219137,
+      0.0030180957804228146
+     ],
+     "MDE80": 0.0007879107896469526,
+     "effect_over_mde": 2.920133438540611
+    },
+    "timing": {
+     "effect": 0.005285917245330112,
+     "n": 19770,
+     "G": 15,
+     "SE": 0.0006448177753014164,
+     "p_rad": 0.0002,
+     "ci_wcb": [
+      0.003961771249708044,
+      0.006966597674462408
+     ],
+     "MDE80": 0.0019427337336828646,
+     "effect_over_mde": 2.7208655276240727
+    },
+    "both": {
+     "effect": 0.006293653984697048,
+     "n": 19763,
+     "G": 15,
+     "SE": 0.0007193658855594576,
+     "p_rad": 0.0002,
+     "ci_wcb": [
+      0.0048169318593376765,
+      0.008207898171124951
+     ],
+     "MDE80": 0.002167335371739303,
+     "effect_over_mde": 2.9038671480022695
+    },
+    "share_removed": {
+     "bounce": 0.3998130903507735,
+     "timing": 0.9185390490340348,
+     "both": 1.0936544553663101
+    }
+   },
+   "diff_1min": {
+    "gross_as_specified": 0.001762453212049707,
+    "bounce": {
+     "effect": 0.0009549146697615746,
+     "n": 24778,
+     "G": 15,
+     "SE": 0.00013036119993491341,
+     "p_rad": 0.0002,
+     "ci_wcb": [
+      0.0006620593625256285,
+      0.0012985113162724549
+     ],
+     "MDE80": 0.0003927576291744581,
+     "effect_over_mde": 2.43130775529102
+    },
+    "timing": {
+     "effect": 0.0014189583232834002,
+     "n": 49618,
+     "G": 15,
+     "SE": 0.0002064006855742894,
+     "p_rad": 0.0002,
+     "ci_wcb": [
+      0.0010157629539662642,
+      0.001991187333832155
+     ],
+     "MDE80": 0.000621852544826336,
+     "effect_over_mde": 2.281824421382196
+    },
+    "both": {
+     "effect": 0.001982236988646666,
+     "n": 49588,
+     "G": 15,
+     "SE": 0.00026209301100544035,
+     "p_rad": 0.0002,
+     "ci_wcb": [
+      0.0014397412805416071,
+      0.0027578444108088598
+     ],
+     "MDE80": 0.0007896446924168172,
+     "effect_over_mde": 2.5102897640959942
+    },
+    "share_removed": {
+     "bounce": 0.5418099403904305,
+     "timing": 0.8051041091940095,
+     "both": 1.1247033255091938
+    }
+   },
+   "diff_5min": {
+    "gross_as_specified": -0.004814155879899026,
+    "bounce": {
+     "effect": 0.0009156981870553208,
+     "n": 24778,
+     "G": 15,
+     "SE": 0.00011702079490731322,
+     "p_rad": 0.0002,
+     "ci_wcb": [
+      0.0006759860294618473,
+      0.0012493297818582357
+     ],
+     "MDE80": 0.0003525651036877085,
+     "effect_over_mde": 2.5972456646373563
+    },
+    "timing": {
+     "effect": 0.0015176819804515072,
+     "n": 49618,
+     "G": 15,
+     "SE": 0.00032451216866380303,
+     "p_rad": 0.0002,
+     "ci_wcb": [
+      0.000879869454484048,
+      0.0024252240799313464
+     ],
+     "MDE80": 0.0009777037190996443,
+     "effect_over_mde": 1.5522923261958361
+    },
+    "both": {
+     "effect": 0.0020434666002165096,
+     "n": 49588,
+     "G": 15,
+     "SE": 0.0003747541355620954,
+     "p_rad": 0.0002,
+     "ci_wcb": [
+      0.001293648944268538,
+      0.003091791835493626
+     ],
+     "MDE80": 0.0011290748004788211,
+     "effect_over_mde": 1.809859363923374
+    },
+    "share_removed": {
+     "bounce": null,
+     "timing": null,
+     "both": null
+    }
+   },
+   "diff_10min": {
+    "gross_as_specified": -0.007378925621105397,
+    "bounce": {
+     "effect": 0.0009404142268153094,
+     "n": 24778,
+     "G": 15,
+     "SE": 0.00013636342725675875,
+     "p_rad": 0.0002,
+     "ci_wcb": [
+      0.0006608103763805983,
+      0.001361644593594143
+     ],
+     "MDE80": 0.00041084138855893097,
+     "effect_over_mde": 2.2889958339248886
+    },
+    "timing": {
+     "effect": 0.001841853721821895,
+     "n": 49618,
+     "G": 15,
+     "SE": 0.0004847934843186705,
+     "p_rad": 0.0002,
+     "ci_wcb": [
+      0.0008915191868928059,
+      0.0031732916307112193
+     ],
+     "MDE80": 0.0014606059136866776,
+     "effect_over_mde": 1.2610203098335537
+    },
+    "both": {
+     "effect": 0.002359100917417755,
+     "n": 49588,
+     "G": 15,
+     "SE": 0.0005535938892046657,
+     "p_rad": 0.0002,
+     "ci_wcb": [
+      0.0012510417900065281,
+      0.0039095177936246525
+     ],
+     "MDE80": 0.00166789062664389,
+     "effect_over_mde": 1.4144218330219351
+    },
+    "share_removed": {
+     "bounce": null,
+     "timing": null,
+     "both": null
+    }
+   },
+   "diff_to_next_event": {
+    "gross_as_specified": 0.001397659997721831,
+    "bounce": {
+     "effect": 0.0010288394031306288,
+     "n": 24778,
+     "G": 15,
+     "SE": 0.0001237785466653036,
+     "p_rad": 0.0002,
+     "ci_wcb": [
+      0.000780016038052326,
+      0.001385286957069311
+     ],
+     "MDE80": 0.000372925138424601,
+     "effect_over_mde": 2.758836284078077
+    },
+    "timing": {
+     "effect": 0.001793913868081473,
+     "n": 49618,
+     "G": 15,
+     "SE": 0.00022444159439619042,
+     "p_rad": 0.0002,
+     "ci_wcb": [
+      0.0013237105285888171,
+      0.002402451386693591
+     ],
+     "MDE80": 0.0006762069430719807,
+     "effect_over_mde": 2.6529066086363966
+    },
+    "both": {
+     "effect": 0.0024109788476722456,
+     "n": 49588,
+     "G": 15,
+     "SE": 0.00027992770091941926,
+     "p_rad": 0.0002,
+     "ci_wcb": [
+      0.0018237014876869553,
+      0.0031997426239595474
+     ],
+     "MDE80": 0.0008433777857848844,
+     "effect_over_mde": 2.8587175146289665
+    },
+    "share_removed": {
+     "bounce": 0.7361156538840811,
+     "timing": 1.2835123499316938,
+     "both": 1.7250109837886982
+    }
+   },
+   "pooled_all8": {
+    "gross_as_specified": -0.0009099750324861511,
+    "bounce": {
+     "effect": 0.001311460474686835,
+     "n": 138956,
+     "G": 15,
+     "SE": 0.00015249434632106848,
+     "p_rad": 0.0002,
+     "ci_wcb": [
+      0.0009970260618634927,
+      0.0017421287694182068
+     ],
+     "MDE80": 0.00045944129045663183,
+     "effect_over_mde": 2.8544680287298383
+    },
+    "timing": {
+     "effect": 0.0025454477700432476,
+     "n": 277552,
+     "G": 15,
+     "SE": 0.00039225740013924213,
+     "p_rad": 0.0002,
+     "ci_wcb": [
+      0.0017441192768591737,
+      0.003642678506659958
+     ],
+     "MDE80": 0.0011818093618480455,
+     "effect_over_mde": 2.153856495148103
+    },
+    "both": {
+     "effect": 0.0031956974726153483,
+     "n": 277404,
+     "G": 15,
+     "SE": 0.00045595335885090823,
+     "p_rad": 0.0002,
+     "ci_wcb": [
+      0.0022511119947391683,
+      0.004486213681865463
+     ],
+     "MDE80": 0.0013737151876925349,
+     "effect_over_mde": 2.3263173482002806
+    },
+    "share_removed": {
+     "bounce": null,
+     "timing": null,
+     "both": null
+    }
+   },
+   "pooled_short4": {
+    "gross_as_specified": 0.0027340672986327797,
+    "bounce": {
+     "effect": 0.0013444367760707039,
+     "n": 69478,
+     "G": 15,
+     "SE": 0.00015709288708409957,
+     "p_rad": 0.0002,
+     "ci_wcb": [
+      0.0010172613970512178,
+      0.0017819154798713447
+     ],
+     "MDE80": 0.0004732959647665641,
+     "effect_over_mde": 2.840583643542784
+    },
+    "timing": {
+     "effect": 0.0025036990462862004,
+     "n": 138776,
+     "G": 15,
+     "SE": 0.00031837239675550045,
+     "p_rad": 0.0002,
+     "ci_wcb": [
+      0.0018733822315700136,
+      0.0033760548214787356
+     ],
+     "MDE80": 0.0009592055596811912,
+     "effect_over_mde": 2.6101798733509725
+    },
+    "both": {
+     "effect": 0.003195575927169362,
+     "n": 138702,
+     "G": 15,
+     "SE": 0.0003756239941273835,
+     "p_rad": 0.0002,
+     "ci_wcb": [
+      0.0024295950654834777,
+      0.004279633082465428
+     ],
+     "MDE80": 0.0011316955464368993,
+     "effect_over_mde": 2.8237063733532506
+    },
+    "share_removed": {
+     "bounce": 0.4917350705825764,
+     "timing": 0.9157415574730808,
+     "both": 1.1687992935533695
+    }
+   }
+  },
+  "stern2": {
+   "event_1min": {
+    "gross_as_specified": 0.01656511198472447,
+    "bounce": {
+     "effect": 0.003526307450778755,
+     "n": 10917,
+     "G": 15,
+     "SE": 0.0008308316149827994,
+     "p_rad": 0.0002,
+     "ci_wcb": [
+      0.0020263613070097336,
+      0.006544833230745622
+     ],
+     "MDE80": 0.0025031639437712513,
+     "effect_over_mde": 1.408740110512315
+    },
+    "timing": {
+     "effect": 0.0073357967525299085,
+     "n": 21455,
+     "G": 15,
+     "SE": 0.0019088064231434628,
+     "p_rad": 0.0002,
+     "ci_wcb": [
+      0.0038312947271212264,
+      0.01422790018404543
+     ],
+     "MDE80": 0.005750931148847298,
+     "effect_over_mde": 1.27558417283439
+    },
+    "both": {
+     "effect": 0.008520470432272867,
+     "n": 21455,
+     "G": 15,
+     "SE": 0.0021458566175623917,
+     "p_rad": 0.0002,
+     "ci_wcb": [
+      0.00456814655313498,
+      0.01635805451443743
+     ],
+     "MDE80": 0.006465125804939811,
+     "effect_over_mde": 1.3179125494762418
+    },
+    "share_removed": {
+     "bounce": 0.21287555761956467,
+     "timing": 0.44284619139880366,
+     "both": 0.5143623804131252
+    }
+   },
+   "event_5min": {
+    "gross_as_specified": 0.024969234750265377,
+    "bounce": {
+     "effect": 0.0036649349916453473,
+     "n": 10917,
+     "G": 15,
+     "SE": 0.0007852198869880757,
+     "p_rad": 0.0002,
+     "ci_wcb": [
+      0.002236830074767829,
+      0.006518296205764134
+     ],
+     "MDE80": 0.002365743038174324,
+     "effect_over_mde": 1.5491686681549437
+    },
+    "timing": {
+     "effect": 0.007895249681162685,
+     "n": 21455,
+     "G": 15,
+     "SE": 0.0020383652864447935,
+     "p_rad": 0.0002,
+     "ci_wcb": [
+      0.004102398700319377,
+      0.015047325781096656
+     ],
+     "MDE80": 0.006141271464939619,
+     "effect_over_mde": 1.2856050617915995
+    },
+    "both": {
+     "effect": 0.009144489894976975,
+     "n": 21455,
+     "G": 15,
+     "SE": 0.0021617621813726676,
+     "p_rad": 0.0002,
+     "ci_wcb": [
+      0.00519490610490957,
+      0.016867388180918864
+     ],
+     "MDE80": 0.0065130467471827954,
+     "effect_over_mde": 1.404026448748031
+    },
+    "share_removed": {
+     "bounce": 0.1467780261710422,
+     "timing": 0.31619910502378423,
+     "both": 0.3662302824430687
+    }
+   },
+   "event_10min": {
+    "gross_as_specified": 0.029815523385646282,
+    "bounce": {
+     "effect": 0.0037972000833328234,
+     "n": 10917,
+     "G": 15,
+     "SE": 0.0008173589941504843,
+     "p_rad": 0.0002,
+     "ci_wcb": [
+      0.0023122441441368663,
+      0.006794086166847578
+     ],
+     "MDE80": 0.0024625730730251367,
+     "effect_over_mde": 1.541964429371499
+    },
+    "timing": {
+     "effect": 0.0083730543207953,
+     "n": 21455,
+     "G": 15,
+     "SE": 0.0029594108908239532,
+     "p_rad": 0.0013,
+     "ci_wcb": [
+      0.002546077064618063,
+      0.01814105431160938
+     ],
+     "MDE80": 0.008916235857091023,
+     "effect_over_mde": 0.9390795011480394
+    },
+    "both": {
+     "effect": 0.009698343084158272,
+     "n": 21455,
+     "G": 15,
+     "SE": 0.0031180567295856637,
+     "p_rad": 0.0003,
+     "ci_wcb": [
+      0.003671134637576876,
+      0.020272725076036145
+     ],
+     "MDE80": 0.009394210619071985,
+     "effect_over_mde": 1.0323744567179325
+    },
+    "share_removed": {
+     "bounce": 0.12735647918093776,
+     "timing": 0.2808286882136785,
+     "both": 0.3252783108555869
+    }
+   },
+   "event_to_next_event": {
+    "gross_as_specified": 0.01806302441908622,
+    "bounce": {
+     "effect": 0.003881331545758894,
+     "n": 10917,
+     "G": 15,
+     "SE": 0.0008782409568265646,
+     "p_rad": 0.0002,
+     "ci_wcb": [
+      0.002229077545190535,
+      0.007018165714347743
+     ],
+     "MDE80": 0.0026460007749186743,
+     "effect_over_mde": 1.4668671236039936
+    },
+    "timing": {
+     "effect": 0.010246022722635336,
+     "n": 21455,
+     "G": 15,
+     "SE": 0.002693830026772504,
+     "p_rad": 0.0002,
+     "ci_wcb": [
+      0.005318482958459379,
+      0.020094962394733355
+     ],
+     "MDE80": 0.008116082816377755,
+     "effect_over_mde": 1.2624344717083829
+    },
+    "both": {
+     "effect": 0.011678732275844508,
+     "n": 21455,
+     "G": 15,
+     "SE": 0.0029006201797521615,
+     "p_rad": 0.0002,
+     "ci_wcb": [
+      0.0063312427070381,
+      0.02235424431813728
+     ],
+     "MDE80": 0.008739108764753993,
+     "effect_over_mde": 1.3363756637228745
+    },
+    "share_removed": {
+     "bounce": 0.21487716872362198,
+     "timing": 0.567237384222817,
+     "both": 0.6465546413979391
+    }
+   },
+   "diff_1min": {
+    "gross_as_specified": 0.008290207720535537,
+    "bounce": {
+     "effect": 0.0017511839382051463,
+     "n": 24810,
+     "G": 15,
+     "SE": 0.0004297251519593749,
+     "p_rad": 0.0002,
+     "ci_wcb": [
+      0.0009575681003806688,
+      0.0035883842586229143
+     ],
+     "MDE80": 0.0012946937582997472,
+     "effect_over_mde": 1.3525854488592604
+    },
+    "timing": {
+     "effect": 0.0031664544470908487,
+     "n": 49620,
+     "G": 15,
+     "SE": 0.0008739507290036882,
+     "p_rad": 0.0002,
+     "ci_wcb": [
+      0.0015972619569032318,
+      0.0068289120845984935
+     ],
+     "MDE80": 0.002633074998620416,
+     "effect_over_mde": 1.2025690300313867
+    },
+    "both": {
+     "effect": 0.004104446442991462,
+     "n": 49620,
+     "G": 15,
+     "SE": 0.0010771138528334187,
+     "p_rad": 0.0002,
+     "ci_wcb": [
+      0.0021510810209403614,
+      0.00862428654648705
+     ],
+     "MDE80": 0.003245173283162758,
+     "effect_over_mde": 1.2647849852231168
+    },
+    "share_removed": {
+     "bounce": 0.2112352304354591,
+     "timing": 0.38195115898571236,
+     "both": 0.4950957299687927
+    }
+   },
+   "diff_5min": {
+    "gross_as_specified": 0.011220040927980488,
+    "bounce": {
+     "effect": 0.0017858982478163412,
+     "n": 24810,
+     "G": 15,
+     "SE": 0.0004479154037060645,
+     "p_rad": 0.0002,
+     "ci_wcb": [
+      0.0009627857484771625,
+      0.003720388763653989
+     ],
+     "MDE80": 0.001349498103102368,
+     "effect_over_mde": 1.3233795910573944
+    },
+    "timing": {
+     "effect": 0.0034773178263038185,
+     "n": 49620,
+     "G": 15,
+     "SE": 0.0009435823379935103,
+     "p_rad": 0.0002,
+     "ci_wcb": [
+      0.0017663442233517962,
+      0.007439250055997409
+     ],
+     "MDE80": 0.002842863997771236,
+     "effect_over_mde": 1.2231741754195715
+    },
+    "both": {
+     "effect": 0.004421817817459093,
+     "n": 49620,
+     "G": 15,
+     "SE": 0.001145672625725883,
+     "p_rad": 0.0002,
+     "ci_wcb": [
+      0.002338428197760553,
+      0.009240397419874672
+     ],
+     "MDE80": 0.0034517299972295083,
+     "effect_over_mde": 1.2810439463713021
+    },
+    "share_removed": {
+     "bounce": 0.15917038621157575,
+     "timing": 0.30992024437558857,
+     "both": 0.39409997216961873
+    }
+   },
+   "diff_10min": {
+    "gross_as_specified": 0.020019313832746886,
+    "bounce": {
+     "effect": 0.0018305626853830103,
+     "n": 24810,
+     "G": 15,
+     "SE": 0.0004558769435585154,
+     "p_rad": 0.0002,
+     "ci_wcb": [
+      0.000986039443354365,
+      0.0037822068767223256
+     ],
+     "MDE80": 0.0013734849605307117,
+     "effect_over_mde": 1.3327868436766026
+    },
+    "timing": {
+     "effect": 0.0039027885870480854,
+     "n": 49620,
+     "G": 15,
+     "SE": 0.0012284791725083932,
+     "p_rad": 0.0003,
+     "ci_wcb": [
+      0.0016740172504738633,
+      0.009010479795741209
+     ],
+     "MDE80": 0.0037012129953198957,
+     "effect_over_mde": 1.0544620350093545
+    },
+    "both": {
+     "effect": 0.004868027077576432,
+     "n": 49620,
+     "G": 15,
+     "SE": 0.0014374350018778474,
+     "p_rad": 0.0002,
+     "ci_wcb": [
+      0.0022307293595318755,
+      0.010749697426382052
+     ],
+     "MDE80": 0.004330763783332777,
+     "effect_over_mde": 1.1240573998312602
+    },
+    "share_removed": {
+     "bounce": 0.09143983158846536,
+     "timing": 0.19495116664108847,
+     "both": 0.24316652999432403
+    }
+   },
+   "diff_to_next_event": {
+    "gross_as_specified": 0.011485769384366495,
+    "bounce": {
+     "effect": 0.0020415018221822652,
+     "n": 24810,
+     "G": 15,
+     "SE": 0.0005221802633995575,
+     "p_rad": 0.0002,
+     "ci_wcb": [
+      0.001068719726352935,
+      0.004257236709200766
+     ],
+     "MDE80": 0.0015732463521116828,
+     "effect_over_mde": 1.2976364568982275
+    },
+    "timing": {
+     "effect": 0.004272125962419551,
+     "n": 49620,
+     "G": 15,
+     "SE": 0.0012202446412194797,
+     "p_rad": 0.0002,
+     "ci_wcb": [
+      0.0021076787535736115,
+      0.009639314253448661
+     ],
+     "MDE80": 0.003676403657970966,
+     "effect_over_mde": 1.1620394167427657
+    },
+    "both": {
+     "effect": 0.005453184704341775,
+     "n": 49620,
+     "G": 15,
+     "SE": 0.001488110770665504,
+     "p_rad": 0.0002,
+     "ci_wcb": [
+      0.002788139335453822,
+      0.011943770580534807
+     ],
+     "MDE80": 0.004483441841033766,
+     "effect_over_mde": 1.2162942885603285
+    },
+    "share_removed": {
+     "bounce": 0.17774184330751,
+     "timing": 0.3719494810886962,
+     "both": 0.47477748523875213
+    }
+   },
+   "pooled_all8": {
+    "gross_as_specified": 0.015687092068158638,
+    "bounce": {
+     "effect": 0.0024222174616300406,
+     "n": 142908,
+     "G": 15,
+     "SE": 0.0005767391200982345,
+     "p_rad": 0.0002,
+     "ci_wcb": [
+      0.0013655456200761722,
+      0.004800994583990932
+     ],
+     "MDE80": 0.0017376235381006129,
+     "effect_over_mde": 1.3939828786376558
+    },
+    "timing": {
+     "effect": 0.00519456600608496,
+     "n": 284300,
+     "G": 15,
+     "SE": 0.0014485036868909851,
+     "p_rad": 0.0002,
+     "ci_wcb": [
+      0.0025346539707939253,
+      0.011032181350303823
+     ],
+     "MDE80": 0.004364111976552916,
+     "effect_over_mde": 1.190291641001383
+    },
+    "both": {
+     "effect": 0.006288451313643371,
+     "n": 284300,
+     "G": 15,
+     "SE": 0.0016595648796232207,
+     "p_rad": 0.0002,
+     "ci_wcb": [
+      0.0032272871744709335,
+      0.01292988073305819
+     ],
+     "MDE80": 0.005000005890613499,
+     "effect_over_mde": 1.2576887810169721
+    },
+    "share_removed": {
+     "bounce": 0.1544083155186302,
+     "timing": 0.3311363242795516,
+     "both": 0.4008678782734724
+    }
+   },
+   "pooled_short4": {
+    "gross_as_specified": 0.012157155052103743,
+    "bounce": {
+     "effect": 0.0024486484821061552,
+     "n": 71454,
+     "G": 15,
+     "SE": 0.0005933299317875523,
+     "p_rad": 0.0002,
+     "ci_wcb": [
+      0.0013583503322734073,
+      0.004872117034458013
+     ],
+     "MDE80": 0.0017876090235704439,
+     "effect_over_mde": 1.3697897302036426
+    },
+    "timing": {
+     "effect": 0.0052865414416203745,
+     "n": 142150,
+     "G": 15,
+     "SE": 0.0014201433816010977,
+     "p_rad": 0.0002,
+     "ci_wcb": [
+      0.0027119250376201913,
+      0.011077620216575792
+     ],
+     "MDE80": 0.004278666872688566,
+     "effect_over_mde": 1.2355580836089946
+    },
+    "both": {
+     "effect": 0.006420348634590757,
+     "n": 142150,
+     "G": 15,
+     "SE": 0.0016521184591742884,
+     "p_rad": 0.0002,
+     "ci_wcb": [
+      0.0034128736884089894,
+      0.013138210371402132
+     ],
+     "MDE80": 0.004977571006285807,
+     "effect_over_mde": 1.2898557602659957
+    },
+    "share_removed": {
+     "bounce": 0.2014162418437221,
+     "timing": 0.4348502111689002,
+     "both": 0.5281127539357774
+    }
+   }
+  }
+ }
+}

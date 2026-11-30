@@ -1,0 +1,19 @@
+{
+ "tree": "w5_v15_lag5",
+ "clock": "hold",
+ "lag_s": 5,
+ "ticks": 248100,
+ "pbp": {
+  "events": 41682,
+  "events_without_clock": 1464,
+  "games_with_such_events": 25,
+  "all_under_60s_of_a_period": true
+ },
+ "h1_v1_before": 0.004994776697950998,
+ "h1_v1_after": 0.00501018082186111,
+ "model_p_abs_change": {
+  "mean": 0.004288603315023592,
+  "p99": 0.07350214283810029,
+  "max": 0.14290983738267454
+ }
+}

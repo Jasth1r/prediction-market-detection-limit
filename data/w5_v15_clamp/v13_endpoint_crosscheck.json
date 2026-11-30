@@ -1,0 +1,12 @@
+{
+ "from_block": 85847000,
+ "to_block": 85848999,
+ "blocks": 2000,
+ "first_ts": 1776814044,
+ "last_ts": 1776818042,
+ "rpc_new": "https://gateway.tenderly.co/public/polygon",
+ "rpc_original": "https://polygon.drpc.org",
+ "rows_new_endpoint": 11292,
+ "rows_original_scan": 11292,
+ "identical": true
+}

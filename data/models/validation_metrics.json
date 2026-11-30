@@ -1,0 +1,84 @@
+{
+  "features": [
+    "score_diff",
+    "seconds_remaining",
+    "elo_diff",
+    "home"
+  ],
+  "split": {
+    "train_seasons": [
+      "2020-21",
+      "2021-22",
+      "2022-23",
+      "2023-24"
+    ],
+    "test_season": "2024-25",
+    "train_rows": 715372,
+    "test_rows": 185317,
+    "train_games": 5127,
+    "test_games": 1328
+  },
+  "coefficients_original_scale": {
+    "score_diff": 0.14701338971984496,
+    "seconds_remaining": 4.6031686770291386e-05,
+    "elo_diff": 0.003925357775745743,
+    "home": 0.0
+  },
+  "coefficients_scaled": {
+    "score_diff": 1.7855880182453676,
+    "seconds_remaining": 0.03444571826063205,
+    "elo_diff": 0.48334492240462795,
+    "home": 0.0
+  },
+  "intercept_scaled": 0.3727181928995364,
+  "brier_model_test": 0.15391129030226017,
+  "brier_model_train": 0.15574492589707,
+  "brier_home_rate": 0.24810499493955204,
+  "brier_naive_0.5": 0.25,
+  "logloss_model_test": 0.4632804043222793,
+  "logloss_naive_0.5": 0.6931471805599453,
+  "home_rate_train": 0.556804012457854,
+  "calibration_max_dev": 0.02629096908554951,
+  "scenarios": [
+    {
+      "score_diff": 0,
+      "seconds_remaining": 2880,
+      "elo_diff": 0,
+      "home": 1,
+      "expect": "~0.55 baseline",
+      "p_home_win": 0.5631376336094631
+    },
+    {
+      "score_diff": 20,
+      "seconds_remaining": 120,
+      "elo_diff": 0,
+      "home": 1,
+      "expect": ">0.95",
+      "p_home_win": 0.9555161816099973
+    },
+    {
+      "score_diff": -20,
+      "seconds_remaining": 120,
+      "elo_diff": 0,
+      "home": 1,
+      "expect": "<0.05",
+      "p_home_win": 0.05660384489363243
+    },
+    {
+      "score_diff": 0,
+      "seconds_remaining": 300,
+      "elo_diff": 150,
+      "home": 1,
+      "expect": ">0.65",
+      "p_home_win": 0.6734757526992923
+    },
+    {
+      "score_diff": 5,
+      "seconds_remaining": 30,
+      "elo_diff": 0,
+      "home": 1,
+      "expect": ">0.75",
+      "p_home_win": 0.7021971489821931
+    }
+  ]
+}

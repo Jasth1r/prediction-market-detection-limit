@@ -1,0 +1,49 @@
+{
+ "tree": "data/w5_v1full",
+ "figures": {
+  "01": "fig01_spec_inference_forest.png",
+  "02": "fig09_lead_value_by_time.png",
+  "02b": "fig10_effective_slope.png",
+  "03": "fig02_ci_width_by_unit.png",
+  "04": "fig04_per_game_advantage.png",
+  "05": "fig05_cumulative_contribution.png",
+  "06": "fig06_murphy_by_bins.png",
+  "07": "fig07_q4_calibration_by_bucket.png",
+  "08": "fig11_v2_gain_by_time_slice.png",
+  "09": "fig08_finals_g4_g5_paths.png",
+  "10": "fig03_tick_vs_game_weighting.png",
+  "11": "fig15_h3_half_life_ecdf.png",
+  "12": "fig14_h4_hit_rates.png",
+  "13": "fig12_effect_over_mde.png",
+  "14": "fig13_simulated_power.png"
+ },
+ "number": {
+  "01": 1,
+  "02": 9,
+  "02b": 10,
+  "03": 2,
+  "04": 4,
+  "05": 5,
+  "06": 6,
+  "07": 7,
+  "08": 11,
+  "09": 8,
+  "10": 3,
+  "11": 15,
+  "12": 14,
+  "13": 12,
+  "14": 13
+ },
+ "weighting_panel": {
+  "directional_tick": [
+   0.7202700523982265,
+   0.7177509068923821
+  ],
+  "directional_game": [
+   0.7683906119817174,
+   0.7645005735744053
+  ],
+  "top2_effect_share_tick": 1.0535258748982157,
+  "top2_effect_share_game_equal": 0.721007039035037
+ }
+}

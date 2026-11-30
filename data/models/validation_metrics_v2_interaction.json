@@ -1,0 +1,24 @@
+{
+  "features": [
+    "score_diff",
+    "seconds_remaining",
+    "elo_diff",
+    "home",
+    "sd_x_secrem"
+  ],
+  "split": {
+    "train_games": 5127,
+    "test_games": 1328
+  },
+  "coefficients_original_scale": {
+    "score_diff": 0.26645352367107783,
+    "seconds_remaining": 4.907363984131565e-05,
+    "elo_diff": 0.003993444810426284,
+    "home": 0.0,
+    "sd_x_secrem": -8.725272580608449e-05
+  },
+  "brier_v1_test_insample_refit": 0.15391129030226017,
+  "brier_v2_test": 0.14947045943763287,
+  "brier_delta_v2_minus_v1": -0.004440830864627293,
+  "logloss_v2_test": 0.44859763441632017
+}

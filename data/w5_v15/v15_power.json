@@ -1,0 +1,1102 @@
+{
+ "tree": "data/w5_v15",
+ "design": {
+  "reps": 10000,
+  "B": 999,
+  "alpha": 0.05,
+  "seed": 20261123,
+  "test": "series-level wild cluster bootstrap-t, null imposed, Rademacher weights",
+  "standard_error_for_analytic_power": "CR1",
+  "analytic": "two-sided t test with G-1 degrees of freedom, central-t shift approximation"
+ },
+ "observed": {
+  "effect": 0.004888154067120653,
+  "SE_cr1": 0.008605524228123732,
+  "SE_cr0": 0.008313726245880138,
+  "MDE80_cr1": 0.025927080261064953,
+  "G": 15,
+  "ticks": 248100,
+  "games": 85,
+  "game_level": {
+   "SE_cr1": 0.007012555133010145,
+   "MDE80_cr1": 0.019877304301657406,
+   "G": 85,
+   "p_rad": 0.4964
+  },
+  "p_rad": 0.5889,
+  "series_sizes_games": {
+   "atl-nyk": 6,
+   "bos-phi": 7,
+   "cle-det": 7,
+   "cle-nyk": 4,
+   "cle-tor": 7,
+   "den-min": 6,
+   "det-orl": 7,
+   "hou-lal": 6,
+   "lal-okc": 4,
+   "min-sas": 6,
+   "nyk-phi": 4,
+   "nyk-sas": 5,
+   "okc-phx": 4,
+   "okc-sas": 7,
+   "por-sas": 5
+  }
+ },
+ "dgp": {
+  "variance_components": {
+   "method": "one-way random-effects ANOVA of the unweighted game means, method of moments (unbalanced n0)",
+   "games": 85,
+   "series": 15,
+   "MSB": 0.0038675040973630698,
+   "MSW": 0.0028006238498962245,
+   "n0": 5.648739495798319,
+   "F": 1.3809437841880758,
+   "F_p": 0.18581450433418134,
+   "sigma_u2": 0.00018887049903087562,
+   "sigma_e2": 0.0028006238498962245,
+   "sigma_u": 0.013743016373084754,
+   "sigma_e": 0.05292092072041287,
+   "icc_game_means": 0.0631780752817477,
+   "truncated_at_zero": false,
+   "series_cr1_se_over_game_cr1_se_squared": 1.5059206405158565
+  },
+  "residual_populations": {
+   "i_series_plus_game": {
+    "sd": 0.05264075463044467,
+    "skewness": 0.0493521389017407,
+    "excess_kurtosis": 1.2151122281412103,
+    "min": -0.13982427352162405,
+    "max": 0.1731256199347595,
+    "tick_weighted_mean": -4.868692667441235e-19,
+    "unweighted_mean": 0.00033680726601871753,
+    "pearson_n_e": -0.02046555528625977,
+    "spearman_n_abs_e": 0.4138793617489139
+   },
+   "ii_games_independent": {
+    "sd": 0.054253080894443625,
+    "skewness": -0.3904358290204311,
+    "excess_kurtosis": 1.327436216583619,
+    "min": -0.16909801146210593,
+    "max": 0.12412966120101754,
+    "tick_weighted_mean": 5.871070569561489e-19,
+    "unweighted_mean": -0.0010140126138475176,
+    "pearson_n_e": 0.059783748038392426,
+    "spearman_n_abs_e": 0.3616900692968186
+   },
+   "iii_skewed_heavy_tailed": {
+    "sd": 0.05264075463044467,
+    "skewness": 3.059974765527894,
+    "excess_kurtosis": 12.093412760366261,
+    "min": -0.04390855976386167,
+    "max": 0.2977596329027132,
+    "tick_weighted_mean": -1.5178865374963849e-18,
+    "unweighted_mean": -0.0011803649077446329,
+    "pearson_n_e": 0.07172298734216175,
+    "spearman_n_abs_e": 0.29918212999405625
+   },
+   "iii_neg_mirror": {
+    "sd": 0.05264075463044467,
+    "skewness": -3.059974765527894,
+    "excess_kurtosis": 12.093412760366261,
+    "min": -0.2977596329027132,
+    "max": 0.04390855976386167,
+    "tick_weighted_mean": 4.868692667441235e-19,
+    "unweighted_mean": 0.001180364907744631,
+    "pearson_n_e": -0.07172298734216175,
+    "spearman_n_abs_e": 0.29918212999405625
+   },
+   "iv_series_effect_calibrated": {
+    "sd": 0.05264075463044467,
+    "skewness": 0.0493521389017407,
+    "excess_kurtosis": 1.2151122281412103,
+    "min": -0.13982427352162405,
+    "max": 0.1731256199347595,
+    "tick_weighted_mean": -4.868692667441235e-19,
+    "unweighted_mean": 0.00033680726601871753,
+    "pearson_n_e": -0.02046555528625977,
+    "spearman_n_abs_e": 0.4138793617489139
+   }
+  },
+  "variants": {
+   "i_series_plus_game": {
+    "description": "series effect N(0, sigma_u^2) + game residual; residuals are the within-series deviations of the game means times sqrt(m/(m-1)), resampled as (residual, tick count) pairs",
+    "sigma_u": 0.013743016373084754,
+    "icc_game_means": 0.0631780752817477,
+    "series_effect": "normal",
+    "se_sim": {
+     "mean": 0.007188147116294388,
+     "median": 0.007147014659246384,
+     "p10": 0.005365261961422584,
+     "p90": 0.00909995219552067
+    },
+    "observed_se_percentile_in_sim": 0.8398,
+    "mde_sim_median": 0.02153282214832485,
+    "power_at_own_mde": 0.7651,
+    "power_at_own_mde_mc_se": 0.0042393630417788,
+    "sd_of_estimate": 0.007303058410279257,
+    "mean_estimate_at_null": -7.149828563034607e-05,
+    "mean_se_over_sd_of_estimate": 0.984265319058228,
+    "rows": [
+     {
+      "delta": 0.0,
+      "label": "null",
+      "delta_over_mde": 0.0,
+      "power": 0.0468,
+      "mc_se": 0.0021121022702511355,
+      "analytic_obs_se": 0.05000000000000002,
+      "analytic_sim_se": 0.05000000000000002,
+      "analytic_true_sd": 0.05000000000000002
+     },
+     {
+      "delta": 0.004888154067120653,
+      "label": "observed",
+      "delta_over_mde": 0.18853469106049942,
+      "power": 0.0905,
+      "mc_se": 0.0028689675843410986,
+      "analytic_obs_se": 0.07700067642765787,
+      "analytic_sim_se": 0.08976837825956022,
+      "analytic_true_sd": 0.08800752312878504
+     },
+     {
+      "delta": 0.005,
+      "label": "0.005",
+      "delta_over_mde": 0.1928485563994866,
+      "power": 0.0922,
+      "mc_se": 0.0028930807109377368,
+      "analytic_obs_se": 0.07829772547456337,
+      "analytic_sim_se": 0.09170353907181011,
+      "analytic_true_sd": 0.08985398673255793
+     },
+     {
+      "delta": 0.01,
+      "label": "0.010",
+      "delta_over_mde": 0.3856971127989732,
+      "power": 0.2341,
+      "mc_se": 0.004234349891069467,
+      "analytic_obs_se": 0.17380243972565046,
+      "analytic_sim_se": 0.23574117672895717,
+      "analytic_true_sd": 0.22719257210401864
+     },
+     {
+      "delta": 0.016,
+      "label": "0.016",
+      "delta_over_mde": 0.6171153804783571,
+      "power": 0.5102,
+      "mc_se": 0.004998959491734255,
+      "analytic_obs_se": 0.39036763573666305,
+      "analytic_sim_se": 0.5370565716333247,
+      "analytic_true_sd": 0.5183922111118479
+     },
+     {
+      "delta": 0.025927080261064953,
+      "label": "mde80",
+      "delta_over_mde": 1.0,
+      "power": 0.8965,
+      "mc_se": 0.0030461081727345147,
+      "analytic_obs_se": 0.8000727223458006,
+      "analytic_sim_se": 0.9198931257902708,
+      "analytic_true_sd": 0.9091728504029852
+     },
+     {
+      "delta": 0.04,
+      "label": "0.040",
+      "delta_over_mde": 1.5427884511958927,
+      "power": 0.9991,
+      "mc_se": 0.00029986496961132553,
+      "analytic_obs_se": 0.9873541560152789,
+      "analytic_sim_se": 0.9980562563993474,
+      "analytic_true_sd": 0.9975341803383952
+     },
+     {
+      "delta": 0.02153282214832485,
+      "label": "mde80_sim",
+      "delta_over_mde": 0.8305147333022678,
+      "power": 0.7651,
+      "mc_se": 0.0042393630417788,
+      "analytic_obs_se": 0.6371355150170666,
+      "analytic_sim_se": 0.8000727223458006,
+      "analytic_true_sd": 0.7825737738058216
+     }
+    ]
+   },
+   "ii_games_independent": {
+    "description": "no series effect; residuals are the total deviations of the game means from their tick-weighted mean, resampled as (residual, tick count) pairs",
+    "sigma_u": 0.0,
+    "icc_game_means": 0.0,
+    "series_effect": "normal",
+    "se_sim": {
+     "mean": 0.006790796867294048,
+     "median": 0.006716203034788078,
+     "p10": 0.005000977574225407,
+     "p90": 0.008670538989433275
+    },
+    "observed_se_percentile_in_sim": 0.8918,
+    "mde_sim_median": 0.020234855020624876,
+    "power_at_own_mde": 0.7571,
+    "power_at_own_mde_mc_se": 0.004288351548089312,
+    "sd_of_estimate": 0.0069313680020525355,
+    "mean_estimate_at_null": -7.39162992368002e-05,
+    "mean_se_over_sd_of_estimate": 0.979719568385799,
+    "rows": [
+     {
+      "delta": 0.0,
+      "label": "null",
+      "delta_over_mde": 0.0,
+      "power": 0.0494,
+      "mc_se": 0.0021670173049608992,
+      "analytic_obs_se": 0.05000000000000002,
+      "analytic_sim_se": 0.05000000000000002,
+      "analytic_true_sd": 0.05000000000000002
+     },
+     {
+      "delta": 0.004888154067120653,
+      "label": "observed",
+      "delta_over_mde": 0.18853469106049942,
+      "power": 0.0962,
+      "mc_se": 0.002948653251910099,
+      "analytic_obs_se": 0.07700067642765787,
+      "analytic_sim_se": 0.09532425872200975,
+      "analytic_true_sd": 0.09241225452334205
+     },
+     {
+      "delta": 0.005,
+      "label": "0.005",
+      "delta_over_mde": 0.1928485563994866,
+      "power": 0.0979,
+      "mc_se": 0.002971793902678986,
+      "analytic_obs_se": 0.07829772547456337,
+      "analytic_sim_se": 0.09754051622560567,
+      "analytic_true_sd": 0.09448095557724367
+     },
+     {
+      "delta": 0.01,
+      "label": "0.010",
+      "delta_over_mde": 0.3856971127989732,
+      "power": 0.2566,
+      "mc_se": 0.004367567286259023,
+      "analytic_obs_se": 0.17380243972565046,
+      "analytic_sim_se": 0.2626322476056947,
+      "analytic_true_sd": 0.24855719903790385
+     },
+     {
+      "delta": 0.016,
+      "label": "0.016",
+      "delta_over_mde": 0.6171153804783571,
+      "power": 0.5567,
+      "mc_se": 0.004967747074882134,
+      "analytic_obs_se": 0.39036763573666305,
+      "analytic_sim_se": 0.5923867949495762,
+      "analytic_true_sd": 0.5640654297131101
+     },
+     {
+      "delta": 0.025927080261064953,
+      "label": "mde80",
+      "delta_over_mde": 1.0,
+      "power": 0.9214,
+      "mc_se": 0.0026911343333248902,
+      "analytic_obs_se": 0.8000727223458006,
+      "analytic_sim_se": 0.945879302942061,
+      "analytic_true_sd": 0.9335885711664422
+     },
+     {
+      "delta": 0.04,
+      "label": "0.040",
+      "delta_over_mde": 1.5427884511958927,
+      "power": 0.9989,
+      "mc_se": 0.0003314800144805098,
+      "analytic_obs_se": 0.9873541560152789,
+      "analytic_sim_se": 0.9990460648095737,
+      "analytic_true_sd": 0.9986246025389548
+     },
+     {
+      "delta": 0.020234855020624876,
+      "label": "mde80_sim",
+      "delta_over_mde": 0.7804525159360821,
+      "power": 0.7571,
+      "mc_se": 0.004288351548089312,
+      "analytic_obs_se": 0.5806003603784141,
+      "analytic_sim_se": 0.8000727223458005,
+      "analytic_true_sd": 0.7743358801415626
+     }
+    ]
+   },
+   "iii_skewed_heavy_tailed": {
+    "description": "stress case: the residuals of (i) replaced rank for rank by the quantiles of a lognormal(0,1), rescaled to the SD of (i) and re-centred with tick weights (the pairing with tick counts is kept); series effects from a centred unit-variance lognormal(0,1) scaled to sigma_u; long tail on the side of the tested effect",
+    "sigma_u": 0.013743016373084754,
+    "icc_game_means": 0.0631780752817477,
+    "series_effect": "lognormal",
+    "se_sim": {
+     "mean": 0.006717916762573927,
+     "median": 0.006461887225253609,
+     "p10": 0.004619650465613454,
+     "p90": 0.009016992526796495
+    },
+    "observed_se_percentile_in_sim": 0.864,
+    "mde_sim_median": 0.019468641803316266,
+    "power_at_own_mde": 0.8193,
+    "power_at_own_mde_mc_se": 0.0038476942446093606,
+    "sd_of_estimate": 0.007010013083627139,
+    "mean_estimate_at_null": -0.0001715556662345251,
+    "mean_se_over_sd_of_estimate": 0.9583315583625024,
+    "rows": [
+     {
+      "delta": 0.0,
+      "label": "null",
+      "delta_over_mde": 0.0,
+      "power": 0.0658,
+      "mc_se": 0.0024793216814282086,
+      "analytic_obs_se": 0.05000000000000002,
+      "analytic_sim_se": 0.05000000000000002,
+      "analytic_true_sd": 0.05000000000000002
+     },
+     {
+      "delta": 0.004888154067120653,
+      "label": "observed",
+      "delta_over_mde": 0.18853469106049942,
+      "power": 0.0647,
+      "mc_se": 0.002459957519958424,
+      "analytic_obs_se": 0.07700067642765787,
+      "analytic_sim_se": 0.09917333102154094,
+      "analytic_true_sd": 0.09141807917058162
+     },
+     {
+      "delta": 0.005,
+      "label": "0.005",
+      "delta_over_mde": 0.1928485563994866,
+      "power": 0.066,
+      "mc_se": 0.002482820976228451,
+      "analytic_obs_se": 0.07829772547456337,
+      "analytic_sim_se": 0.10158532525731921,
+      "analytic_true_sd": 0.09343651546592088
+     },
+     {
+      "delta": 0.01,
+      "label": "0.010",
+      "delta_over_mde": 0.3856971127989732,
+      "power": 0.204,
+      "mc_se": 0.004029689814365369,
+      "analytic_obs_se": 0.17380243972565046,
+      "analytic_sim_se": 0.2811448817756462,
+      "analytic_true_sd": 0.24374140145149284
+     },
+     {
+      "delta": 0.016,
+      "label": "0.016",
+      "delta_over_mde": 0.6171153804783571,
+      "power": 0.5956,
+      "mc_se": 0.0049077554951321685,
+      "analytic_obs_se": 0.39036763573666305,
+      "analytic_sim_se": 0.6275247757275537,
+      "analytic_true_sd": 0.5540533174911819
+     },
+     {
+      "delta": 0.025927080261064953,
+      "label": "mde80",
+      "delta_over_mde": 1.0,
+      "power": 0.9923,
+      "mc_se": 0.0008741115489455587,
+      "analytic_obs_se": 0.8000727223458006,
+      "analytic_sim_se": 0.9585597210729939,
+      "analytic_true_sd": 0.9287495477204464
+     },
+     {
+      "delta": 0.04,
+      "label": "0.040",
+      "delta_over_mde": 1.5427884511958927,
+      "power": 1.0,
+      "mc_se": 1e-08,
+      "analytic_obs_se": 0.9873541560152789,
+      "analytic_sim_se": 0.9993983484906669,
+      "analytic_true_sd": 0.998436014742008
+     },
+     {
+      "delta": 0.019468641803316266,
+      "label": "mde80_sim",
+      "delta_over_mde": 0.7508998933656479,
+      "power": 0.8193,
+      "mc_se": 0.0038476942446093606,
+      "analytic_obs_se": 0.5462534720794854,
+      "analytic_sim_se": 0.8000727223458006,
+      "analytic_true_sd": 0.7314774643028142
+     }
+    ]
+   },
+   "iii_neg_mirror": {
+    "description": "the mirror image of (iii): residuals and series effects with the long tail on the side opposite to the tested effect",
+    "sigma_u": 0.013743016373084754,
+    "icc_game_means": 0.0631780752817477,
+    "series_effect": "lognormal_neg",
+    "se_sim": {
+     "mean": 0.006717916762573927,
+     "median": 0.006461887225253609,
+     "p10": 0.004619650465613454,
+     "p90": 0.009016992526796495
+    },
+    "observed_se_percentile_in_sim": 0.864,
+    "mde_sim_median": 0.019468641803316266,
+    "power_at_own_mde": 0.7086,
+    "power_at_own_mde_mc_se": 0.004544073502926642,
+    "sd_of_estimate": 0.007010013083627139,
+    "mean_estimate_at_null": 0.00017155566623452468,
+    "mean_se_over_sd_of_estimate": 0.9583315583625024,
+    "rows": [
+     {
+      "delta": 0.0,
+      "label": "null",
+      "delta_over_mde": 0.0,
+      "power": 0.0658,
+      "mc_se": 0.0024793216814282086,
+      "analytic_obs_se": 0.05000000000000002,
+      "analytic_sim_se": 0.05000000000000002,
+      "analytic_true_sd": 0.05000000000000002
+     },
+     {
+      "delta": 0.004888154067120653,
+      "label": "observed",
+      "delta_over_mde": 0.18853469106049942,
+      "power": 0.1589,
+      "mc_se": 0.003655828086767757,
+      "analytic_obs_se": 0.07700067642765787,
+      "analytic_sim_se": 0.09917333102154094,
+      "analytic_true_sd": 0.09141807917058162
+     },
+     {
+      "delta": 0.005,
+      "label": "0.005",
+      "delta_over_mde": 0.1928485563994866,
+      "power": 0.1615,
+      "mc_se": 0.003679915080541941,
+      "analytic_obs_se": 0.07829772547456337,
+      "analytic_sim_se": 0.10158532525731921,
+      "analytic_true_sd": 0.09343651546592088
+     },
+     {
+      "delta": 0.01,
+      "label": "0.010",
+      "delta_over_mde": 0.3856971127989732,
+      "power": 0.3462,
+      "mc_se": 0.00475757879598436,
+      "analytic_obs_se": 0.17380243972565046,
+      "analytic_sim_se": 0.2811448817756462,
+      "analytic_true_sd": 0.24374140145149284
+     },
+     {
+      "delta": 0.016,
+      "label": "0.016",
+      "delta_over_mde": 0.6171153804783571,
+      "power": 0.586,
+      "mc_se": 0.004925484747717731,
+      "analytic_obs_se": 0.39036763573666305,
+      "analytic_sim_se": 0.6275247757275537,
+      "analytic_true_sd": 0.5540533174911819
+     },
+     {
+      "delta": 0.025927080261064953,
+      "label": "mde80",
+      "delta_over_mde": 1.0,
+      "power": 0.871,
+      "mc_se": 0.003351999403341236,
+      "analytic_obs_se": 0.8000727223458006,
+      "analytic_sim_se": 0.9585597210729939,
+      "analytic_true_sd": 0.9287495477204464
+     },
+     {
+      "delta": 0.04,
+      "label": "0.040",
+      "delta_over_mde": 1.5427884511958927,
+      "power": 0.9843,
+      "mc_se": 0.0012431214743539765,
+      "analytic_obs_se": 0.9873541560152789,
+      "analytic_sim_se": 0.9993983484906669,
+      "analytic_true_sd": 0.998436014742008
+     },
+     {
+      "delta": 0.019468641803316266,
+      "label": "mde80_sim",
+      "delta_over_mde": 0.7508998933656479,
+      "power": 0.7086,
+      "mc_se": 0.004544073502926642,
+      "analytic_obs_se": 0.5462534720794854,
+      "analytic_sim_se": 0.8000727223458006,
+      "analytic_true_sd": 0.7314774643028142
+     }
+    ]
+   },
+   "iv_series_effect_calibrated": {
+    "description": "as (i), with the series effect scaled up until the median simulated series-level CR1 standard error equals the observed one",
+    "sigma_u": 0.023389235090235154,
+    "icc_game_means": 0.1634135552539071,
+    "series_effect": "normal",
+    "se_sim": {
+     "mean": 0.0086925138348386,
+     "median": 0.008605524228107723,
+     "p10": 0.006486318361957888,
+     "p90": 0.010994530637944555
+    },
+    "observed_se_percentile_in_sim": 0.5,
+    "mde_sim_median": 0.025927080261016724,
+    "power_at_own_mde": 0.7584,
+    "power_at_own_mde_mc_se": 0.004280530808205917,
+    "sd_of_estimate": 0.008829864410245455,
+    "mean_estimate_at_null": -6.144450332179223e-05,
+    "mean_se_over_sd_of_estimate": 0.9844447695881394,
+    "rows": [
+     {
+      "delta": 0.0,
+      "label": "null",
+      "delta_over_mde": 0.0,
+      "power": 0.0479,
+      "mc_se": 0.002135546534262365,
+      "analytic_obs_se": 0.05000000000000002,
+      "analytic_sim_se": 0.05000000000000002,
+      "analytic_true_sd": 0.05000000000000002
+     },
+     {
+      "delta": 0.004888154067120653,
+      "label": "observed",
+      "delta_over_mde": 0.18853469106049942,
+      "power": 0.073,
+      "mc_se": 0.0026013650262890825,
+      "analytic_obs_se": 0.07700067642765787,
+      "analytic_sim_se": 0.07700067642776202,
+      "analytic_true_sd": 0.07559930219701089
+     },
+     {
+      "delta": 0.005,
+      "label": "0.005",
+      "delta_over_mde": 0.1928485563994866,
+      "power": 0.0741,
+      "mc_se": 0.0026193356027817438,
+      "analytic_obs_se": 0.07829772547456337,
+      "analytic_sim_se": 0.07829772547467254,
+      "analytic_true_sd": 0.07682709780374553
+     },
+     {
+      "delta": 0.01,
+      "label": "0.010",
+      "delta_over_mde": 0.3856971127989732,
+      "power": 0.1749,
+      "mc_se": 0.0037988154732758474,
+      "analytic_obs_se": 0.17380243972565046,
+      "analytic_sim_se": 0.173802439726153,
+      "analytic_true_sd": 0.16704599032520834
+     },
+     {
+      "delta": 0.016,
+      "label": "0.016",
+      "delta_over_mde": 0.6171153804783571,
+      "power": 0.377,
+      "mc_se": 0.0048463491413640435,
+      "analytic_obs_se": 0.39036763573666305,
+      "analytic_sim_se": 0.39036763573795624,
+      "analytic_true_sd": 0.37284125305681076
+     },
+     {
+      "delta": 0.025927080261064953,
+      "label": "mde80",
+      "delta_over_mde": 1.0,
+      "power": 0.7584,
+      "mc_se": 0.004280530808205917,
+      "analytic_obs_se": 0.8000727223458006,
+      "analytic_sim_se": 0.8000727223472822,
+      "analytic_true_sd": 0.7791575374082808
+     },
+     {
+      "delta": 0.04,
+      "label": "0.040",
+      "delta_over_mde": 1.5427884511958927,
+      "power": 0.9841,
+      "mc_se": 0.0012508872850900687,
+      "analytic_obs_se": 0.9873541560152789,
+      "analytic_sim_se": 0.98735415601549,
+      "analytic_true_sd": 0.9841302094129829
+     },
+     {
+      "delta": 0.025927080261016724,
+      "label": "mde80_sim",
+      "delta_over_mde": 0.9999999999981398,
+      "power": 0.7584,
+      "mc_se": 0.004280530808205917,
+      "analytic_obs_se": 0.8000727223443191,
+      "analytic_sim_se": 0.8000727223458006,
+      "analytic_true_sd": 0.7791575374067402
+     }
+    ]
+   }
+  },
+  "construction": "each replicate fills the 85 game slots of the 15 real series with (residual, tick count) pairs drawn with replacement from the 85 observed games, adds a series effect and delta, and tests H0: tick-weighted mean = 0 with the series-level wild cluster bootstrap-t (null imposed, Rademacher)"
+ },
+ "game_level_size": {
+  "i_series_plus_game": {
+   "size": 0.0747,
+   "mc_se": 0.002629066564391248,
+   "clusters": 85,
+   "reps": 10000,
+   "B": 999,
+   "sigma_u": 0.013743016373084754,
+   "se_sim_median": 0.006525320416008755,
+   "sd_of_estimate": 0.007303058410279257,
+   "mean_se_over_sd_of_estimate": 0.8930615425018908,
+   "series_level_size_same_design": 0.0468
+  },
+  "ii_games_independent": {
+   "size": 0.0495,
+   "mc_se": 0.0021690954335851615,
+   "clusters": 85,
+   "reps": 10000,
+   "B": 999,
+   "sigma_u": 0.0,
+   "se_sim_median": 0.006892170081427427,
+   "sd_of_estimate": 0.006931368002052536,
+   "mean_se_over_sd_of_estimate": 0.9939162229302242,
+   "series_level_size_same_design": 0.0494
+  },
+  "iv_series_effect_calibrated": {
+   "size": 0.1195,
+   "mc_se": 0.0032437593930499838,
+   "clusters": 85,
+   "reps": 10000,
+   "B": 999,
+   "sigma_u": 0.023389235090235154,
+   "se_sim_median": 0.006835315069895242,
+   "sd_of_estimate": 0.008829864410245457,
+   "mean_se_over_sd_of_estimate": 0.7747355234857198,
+   "series_level_size_same_design": 0.0479
+  }
+ },
+ "signflip": {
+  "design": "v1.4 design: the fifteen observed series residual sums re-signed at random at fixed series sizes (the test's own null distribution); kept for comparison only",
+  "rows": [
+   {
+    "delta": 0.0,
+    "label": "null",
+    "delta_over_mde": 0.0,
+    "power": 0.0477,
+    "mc_se": 0.002131307345269565,
+    "analytic_obs_se": 0.05000000000000002
+   },
+   {
+    "delta": 0.004888154067120653,
+    "label": "observed",
+    "delta_over_mde": 0.18853469106049942,
+    "power": 0.0741,
+    "mc_se": 0.0026193356027817438,
+    "analytic_obs_se": 0.07700067642765787
+   },
+   {
+    "delta": 0.005,
+    "label": "0.005",
+    "delta_over_mde": 0.1928485563994866,
+    "power": 0.075,
+    "mc_se": 0.002633913438213185,
+    "analytic_obs_se": 0.07829772547456337
+   },
+   {
+    "delta": 0.01,
+    "label": "0.010",
+    "delta_over_mde": 0.3856971127989732,
+    "power": 0.165,
+    "mc_se": 0.0037118054905934932,
+    "analytic_obs_se": 0.17380243972565046
+   },
+   {
+    "delta": 0.016,
+    "label": "0.016",
+    "delta_over_mde": 0.6171153804783571,
+    "power": 0.3554,
+    "mc_se": 0.0047863434895544215,
+    "analytic_obs_se": 0.39036763573666305
+   },
+   {
+    "delta": 0.025927080261064953,
+    "label": "mde80",
+    "delta_over_mde": 1.0,
+    "power": 0.8052,
+    "mc_se": 0.003960466639172712,
+    "analytic_obs_se": 0.8000727223458006
+   },
+   {
+    "delta": 0.04,
+    "label": "0.040",
+    "delta_over_mde": 1.5427884511958927,
+    "power": 1.0,
+    "mc_se": 1e-08,
+    "analytic_obs_se": 0.9873541560152789
+   }
+  ]
+ },
+ "comparison_table": [
+  {
+   "delta": 0.0,
+   "label": "null",
+   "delta_over_mde": 0.0,
+   "analytic": 0.05000000000000002,
+   "signflip": 0.0477,
+   "i_series_plus_game": 0.0468,
+   "ii_games_independent": 0.0494,
+   "iii_skewed_heavy_tailed": 0.0658,
+   "iii_neg_mirror": 0.0658,
+   "iv_series_effect_calibrated": 0.0479
+  },
+  {
+   "delta": 0.004888154067120653,
+   "label": "observed",
+   "delta_over_mde": 0.18853469106049942,
+   "analytic": 0.07700067642765787,
+   "signflip": 0.0741,
+   "i_series_plus_game": 0.0905,
+   "ii_games_independent": 0.0962,
+   "iii_skewed_heavy_tailed": 0.0647,
+   "iii_neg_mirror": 0.1589,
+   "iv_series_effect_calibrated": 0.073
+  },
+  {
+   "delta": 0.005,
+   "label": "0.005",
+   "delta_over_mde": 0.1928485563994866,
+   "analytic": 0.07829772547456337,
+   "signflip": 0.075,
+   "i_series_plus_game": 0.0922,
+   "ii_games_independent": 0.0979,
+   "iii_skewed_heavy_tailed": 0.066,
+   "iii_neg_mirror": 0.1615,
+   "iv_series_effect_calibrated": 0.0741
+  },
+  {
+   "delta": 0.01,
+   "label": "0.010",
+   "delta_over_mde": 0.3856971127989732,
+   "analytic": 0.17380243972565046,
+   "signflip": 0.165,
+   "i_series_plus_game": 0.2341,
+   "ii_games_independent": 0.2566,
+   "iii_skewed_heavy_tailed": 0.204,
+   "iii_neg_mirror": 0.3462,
+   "iv_series_effect_calibrated": 0.1749
+  },
+  {
+   "delta": 0.016,
+   "label": "0.016",
+   "delta_over_mde": 0.6171153804783571,
+   "analytic": 0.39036763573666305,
+   "signflip": 0.3554,
+   "i_series_plus_game": 0.5102,
+   "ii_games_independent": 0.5567,
+   "iii_skewed_heavy_tailed": 0.5956,
+   "iii_neg_mirror": 0.586,
+   "iv_series_effect_calibrated": 0.377
+  },
+  {
+   "delta": 0.025927080261064953,
+   "label": "mde80",
+   "delta_over_mde": 1.0,
+   "analytic": 0.8000727223458006,
+   "signflip": 0.8052,
+   "i_series_plus_game": 0.8965,
+   "ii_games_independent": 0.9214,
+   "iii_skewed_heavy_tailed": 0.9923,
+   "iii_neg_mirror": 0.871,
+   "iv_series_effect_calibrated": 0.7584
+  },
+  {
+   "delta": 0.04,
+   "label": "0.040",
+   "delta_over_mde": 1.5427884511958927,
+   "analytic": 0.9873541560152789,
+   "signflip": 1.0,
+   "i_series_plus_game": 0.9991,
+   "ii_games_independent": 0.9989,
+   "iii_skewed_heavy_tailed": 1.0,
+   "iii_neg_mirror": 0.9843,
+   "iv_series_effect_calibrated": 0.9841
+  }
+ ],
+ "historical": {
+  "quantity": "event-weighted Brier difference, v1 minus the complete closed form (stern2); positive = closed form more accurate",
+  "unit": "an 'event' is a row of the training panel: one game state at each scoring event of a game",
+  "counts": {
+   "postseasons": 5,
+   "series": 75,
+   "games": 417,
+   "events": 56574,
+   "playoff_games_missing_from_panel": 0,
+   "by_postseason": {
+    "2020-21": {
+     "games_from_first_play_in_date": 90,
+     "series": 15,
+     "playoff_games": 84,
+     "single_game_pairs_play_in": 6,
+     "pairs_with_2_or_3_games": 0,
+     "series_ending_at_four_wins": 15,
+     "series_short_of_four_wins_in_record": {},
+     "first_playoff_date": "2021-05-22",
+     "last_playoff_date": "2021-07-20"
+    },
+    "2021-22": {
+     "games_from_first_play_in_date": 93,
+     "series": 15,
+     "playoff_games": 87,
+     "single_game_pairs_play_in": 6,
+     "pairs_with_2_or_3_games": 0,
+     "series_ending_at_four_wins": 15,
+     "series_short_of_four_wins_in_record": {},
+     "first_playoff_date": "2022-04-16",
+     "last_playoff_date": "2022-06-16"
+    },
+    "2022-23": {
+     "games_from_first_play_in_date": 86,
+     "series": 15,
+     "playoff_games": 80,
+     "single_game_pairs_play_in": 6,
+     "pairs_with_2_or_3_games": 0,
+     "series_ending_at_four_wins": 12,
+     "series_short_of_four_wins_in_record": {
+      "den-min": {
+       "den": 3,
+       "min": 1
+      },
+      "lac-phx": {
+       "lac": 1,
+       "phx": 3
+      },
+      "mia-ny": {
+       "mia": 3,
+       "ny": 2
+      }
+     },
+     "first_playoff_date": "2023-04-15",
+     "last_playoff_date": "2023-06-12"
+    },
+    "2023-24": {
+     "games_from_first_play_in_date": 88,
+     "series": 15,
+     "playoff_games": 82,
+     "single_game_pairs_play_in": 6,
+     "pairs_with_2_or_3_games": 0,
+     "series_ending_at_four_wins": 15,
+     "series_short_of_four_wins_in_record": {},
+     "first_playoff_date": "2024-04-20",
+     "last_playoff_date": "2024-06-17"
+    },
+    "2024-25": {
+     "games_from_first_play_in_date": 90,
+     "series": 15,
+     "playoff_games": 84,
+     "single_game_pairs_play_in": 6,
+     "pairs_with_2_or_3_games": 0,
+     "series_ending_at_four_wins": 15,
+     "series_short_of_four_wins_in_record": {},
+     "first_playoff_date": "2025-04-19",
+     "last_playoff_date": "2025-06-22"
+    }
+   },
+   "series_short_of_four_wins_in_record": 3,
+   "games_per_series": {
+    "min": 4,
+    "median": 6.0,
+    "max": 7
+   },
+   "events_per_series": {
+    "min": 468,
+    "median": 766.0,
+    "max": 1043
+   },
+   "effective_series_of_75": 72.57691625845113
+  },
+  "brier_playoff_events": {
+   "v1": 0.1573346109811793,
+   "stern2": 0.15227239970458836
+  },
+  "delta_hist": 0.0050622112765909355,
+  "resampling": {
+   "design": "15 of the 75 series drawn with replacement; series-level wild cluster bootstrap-t, null imposed, Rademacher",
+   "reps": 10000,
+   "B": 999,
+   "mean_estimate": 0.005052537534537545,
+   "sd_of_estimate": 0.0019865005741247165,
+   "mean_se_over_sd_of_estimate": 0.9808441291633967
+  },
+  "se_median": 0.0019218529356662406,
+  "se_mean": 0.0019484474257099452,
+  "se_p10_p90": [
+   0.0014770569772999613,
+   0.002463225869834339
+  ],
+  "mde_median": 0.005790238222807951,
+  "delta_over_mde": 0.8742664950555415,
+  "power": {
+   "rejection_rate_H0_zero": 0.656,
+   "mc_se": 0.0047504105085771275,
+   "analytic_from_median_se": 0.684023032150195,
+   "analytic_from_sd_of_estimate": 0.6538418757455733
+  },
+  "size": {
+   "rejection_rate_H0_pooled": 0.0477,
+   "mc_se": 0.002131307345269565,
+   "nominal": 0.05
+  },
+  "power_curve": [
+   {
+    "effect_over_median_mde": 0.25,
+    "effect": 0.0014475595557019879,
+    "power": 0.1059,
+    "mc_se": 0.0030770958711096408,
+    "analytic_from_median_se": 0.09872786058440158
+   },
+   {
+    "effect_over_median_mde": 0.5,
+    "effect": 0.0028951191114039757,
+    "power": 0.2814,
+    "mc_se": 0.004496821544157606,
+    "analytic_from_median_se": 0.26807904755234135
+   },
+   {
+    "effect_over_median_mde": 0.75,
+    "effect": 0.004342678667105963,
+    "power": 0.5343,
+    "mc_se": 0.00498822122604842,
+    "analytic_from_median_se": 0.5452001871898242
+   },
+   {
+    "effect_over_median_mde": 1.0,
+    "effect": 0.005790238222807951,
+    "power": 0.7666,
+    "mc_se": 0.004229946098947362,
+    "analytic_from_median_se": 0.8000727223458006
+   },
+   {
+    "effect_over_median_mde": 1.25,
+    "effect": 0.0072377977785099395,
+    "power": 0.9077,
+    "mc_se": 0.002894489765053593,
+    "analytic_from_median_se": 0.9363899851020308
+   },
+   {
+    "effect_over_median_mde": 1.5,
+    "effect": 0.008685357334211927,
+    "power": 0.9713,
+    "mc_se": 0.0016696200166504936,
+    "analytic_from_median_se": 0.9837985705116657
+   }
+  ],
+  "per_postseason": [
+   {
+    "season": "2020-21",
+    "in_training_seasons": true,
+    "series": 15,
+    "games": 84,
+    "events": 11524,
+    "effect": 0.009233849434746389,
+    "SE_cr1": 0.0017400221070522342,
+    "MDE80": 0.00524241076193063,
+    "effect_over_mde": 1.7613746526313452,
+    "p_rad": 0.0003,
+    "p_webb": 0.0002,
+    "ci_wcb": [
+     0.00546064577403369,
+     0.012979727586136905
+    ],
+    "rejects_zero": true,
+    "p_rad_vs_pooled": 0.0349,
+    "rejects_pooled": true
+   },
+   {
+    "season": "2021-22",
+    "in_training_seasons": true,
+    "series": 15,
+    "games": 87,
+    "events": 11738,
+    "effect": 0.003952747801481541,
+    "SE_cr1": 0.0013660952910920239,
+    "MDE80": 0.0041158285442568785,
+    "effect_over_mde": 0.9603771777609891,
+    "p_rad": 0.0148,
+    "p_webb": 0.0114,
+    "ci_wcb": [
+     0.0009867241181339922,
+     0.006897912405319053
+    ],
+    "rejects_zero": true,
+    "p_rad_vs_pooled": 0.4436,
+    "rejects_pooled": false
+   },
+   {
+    "season": "2022-23",
+    "in_training_seasons": true,
+    "series": 15,
+    "games": 80,
+    "events": 10986,
+    "effect": 0.0050610588161241025,
+    "SE_cr1": 0.002330089323247052,
+    "MDE80": 0.00702018974066018,
+    "effect_over_mde": 0.7209290636136224,
+    "p_rad": 0.0502,
+    "p_webb": 0.0479,
+    "ci_wcb": [
+     -2.8805038789826023e-06,
+     0.010258636667526981
+    ],
+    "rejects_zero": false,
+    "p_rad_vs_pooled": 0.9992,
+    "rejects_pooled": false
+   },
+   {
+    "season": "2023-24",
+    "in_training_seasons": true,
+    "series": 15,
+    "games": 82,
+    "events": 10734,
+    "effect": 0.0040414578318938065,
+    "SE_cr1": 0.002359589950364845,
+    "MDE80": 0.007109070453416192,
+    "effect_over_mde": 0.5684931466605068,
+    "p_rad": 0.1068,
+    "p_webb": 0.107,
+    "ci_wcb": [
+     -0.0010066213903898234,
+     0.008874022474333868
+    ],
+    "rejects_zero": false,
+    "p_rad_vs_pooled": 0.6886,
+    "rejects_pooled": false
+   },
+   {
+    "season": "2024-25",
+    "in_training_seasons": false,
+    "series": 15,
+    "games": 84,
+    "events": 11592,
+    "effect": 0.002984774470372697,
+    "SE_cr1": 0.0018629475285900038,
+    "MDE80": 0.005612765569592345,
+    "effect_over_mde": 0.5317832062224329,
+    "p_rad": 0.1322,
+    "p_webb": 0.1315,
+    "ci_wcb": [
+     -0.0009642110270681241,
+     0.007100505388033355
+    ],
+    "rejects_zero": false,
+    "p_rad_vs_pooled": 0.2824,
+    "rejects_pooled": false
+   }
+  ],
+  "per_postseason_summary": {
+   "rejects_zero": 2,
+   "rejects_pooled": 1,
+   "of": 5
+  }
+ },
+ "notes": [
+  "Part 1 resamples the 85 observed games, so it inherits their dispersion; it removes the sign-flip symmetry and the conditioning on observed series residual sums, not the dependence on this one postseason.",
+  "Rows labelled mde80 use the observed minimum detectable effect (CR1); rows labelled mde80_sim use each design's own, the multiplier times its median simulated standard error. A design whose typical standard error is below the observed one has more than 80% power at the observed value for that reason alone; observed_se_percentile_in_sim says where the observed standard error sits.",
+  "The historical play-by-play record lacks the deciding game of a few series (counts.series_short_of_four_wins_in_record); those series enter with the games that are in the record.",
+  "In Part 1 every replicate has its own standard error; analytic_obs_se uses the observed CR1 standard error, analytic_sim_se the median simulated one, analytic_true_sd the standard deviation of the estimate across replicates.",
+  "Variance components come from the unweighted game means; the test statistic is tick-weighted.",
+  "Part 2: v1 and the closed-form model were fitted on four of the five seasons whose playoffs are used (2020-21 to 2023-24); only the 2025 postseason is out of sample.",
+  "Part 2 scores the rows of the training panel (one game state at each scoring event), not trade ticks, and compares two models, not a model with the market; the difference between two models is far less variable than a market-versus-model difference, so its standard error and minimum detectable effect are several times smaller.",
+  "Part 2 treats the 75 series as the population: drawing 15 with replacement mixes postseasons and ignores that teams recur across series.",
+  "Wild-bootstrap P values inside the simulations use 999 draws per replicate; the Monte-Carlo standard error of a rejection rate is given with each rate."
+ ],
+ "runtime_s": 41.4
+}

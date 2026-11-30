@@ -1,0 +1,11 @@
+{
+ "tree": "data/w5_v15",
+ "figures": {
+  "forest": "fig_forest.png",
+  "per_game": "fig04_per_game_advantage.png",
+  "half_life": "fig15_h3_half_life_ecdf.png",
+  "estimands": "fig_estimands.png",
+  "power": "fig_power.png",
+  "paths": "fig_paths.png"
+ }
+}

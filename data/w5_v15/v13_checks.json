@@ -1,0 +1,66 @@
+{
+ "tree": "data/w5_v15",
+ "B": 9999,
+ "game_equal": {
+  "v1": {
+   "estimate": 0.003874141453273144,
+   "tick_flat_ci95": [
+    0.003601428172988667,
+    0.004145677456059894
+   ],
+   "excludes_zero": true
+  },
+  "v2": {
+   "estimate": 0.0021872177818014213,
+   "tick_flat_ci95": [
+    0.0019775055182797304,
+    0.0023941757434311844
+   ],
+   "excludes_zero": true
+  }
+ },
+ "h2_overlap": {
+  "draws": 200,
+  "share_of_random_anchors_within_60s_after_a_scoring_event": 0.4812225176398405,
+  "scoring_events_per_game": 115.04705882352941,
+  "mean_seconds_between_scoring_events_wallclock": 79.9081705695879
+ },
+ "intercepts": {
+  "v1": {
+   "intercept_original_scale": 0.1213346105983939,
+   "coefficients_original_scale": {
+    "score_diff": 0.14701338971984496,
+    "seconds_remaining": 4.6031686770291386e-05,
+    "elo_diff": 0.003925357775745743,
+    "home": 0.0
+   }
+  },
+  "v2": {
+   "intercept_original_scale": 0.11282253278156867,
+   "coefficients_original_scale": {
+    "score_diff": 0.26645352367107783,
+    "seconds_remaining": 4.907363984131565e-05,
+    "elo_diff": 0.003993444810426284,
+    "home": 0.0,
+    "sd_x_secrem": -8.725272580608449e-05
+   }
+  }
+ },
+ "h4_sides": {
+  "event": {
+   "n_trades": 9968,
+   "share_against_favourite": 0.8584470304975923,
+   "mean_price_of_side_backed": 0.29830702327352954
+  },
+  "diff": {
+   "n_trades": 24808,
+   "share_against_favourite": 0.8682279909706546,
+   "mean_price_of_side_backed": 0.2829279934253337
+  }
+ },
+ "elo": {
+  "series": 15,
+  "frozen_and_symmetric": true,
+  "distinct_values_per_series_max": 2
+ }
+}
